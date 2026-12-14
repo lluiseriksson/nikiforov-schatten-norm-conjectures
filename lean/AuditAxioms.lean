@@ -1,0 +1,20 @@
+import NikiforovSchatten
+
+#print axioms NikiforovSchatten.amgm_3_5_certificate
+#print axioms NikiforovSchatten.conj428_regime1_edge_bound
+#print axioms NikiforovSchatten.conj428_n3_P3_strict
+#print axioms NikiforovSchatten.conj428_shifted_poly_identity
+#print axioms NikiforovSchatten.conj428_shifted_poly_strict_pos
+#print axioms NikiforovSchatten.conj428_small_N_mbar1
+#print axioms NikiforovSchatten.conj428_one_plus_sqrt2_pow10
+#print axioms NikiforovSchatten.conj428_small_N_mbar2_bound
+#print axioms NikiforovSchatten.conj428_K4_minus_e_sum_sq
+#print axioms NikiforovSchatten.conj427_m2_p4_refutation
+#print axioms NikiforovSchatten.conj427_m3_p4_equality
+#print axioms NikiforovSchatten.conj427_m4_p3_refutation
+#print axioms NikiforovSchatten.conj442_r3_tripartite_p4_identity
+#print axioms NikiforovSchatten.conj442_S3_skew_and_gram
+#print axioms NikiforovSchatten.conj442_S4_skew_pf_and_gram
+#print axioms NikiforovSchatten.conj442_B4_exact_rank2
+#print axioms NikiforovSchatten.conj442_A5_exact_pfaffians_and_minpoly
+#print axioms NikiforovSchatten.conj448_robin_hood_product_increase
