@@ -9,7 +9,7 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{corollary}{Corollary}[section]
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
@@ -29,13 +29,13 @@
 \maketitle
 
 \begin{abstract}
-In his survey \emph{Beyond graph energy: Norms of graphs and matrices} (Linear Algebra Appl.\ 506, 2016, 82 to 138), Nikiforov posed four extremal conjectures for Schatten $p$-norms in the regime $p > 2$: a fixed-size graph bound (Conjecture~4.27), a fixed-order graph bound (Conjecture~4.28), a complex $r$-partite matrix bound (Conjecture~4.42), and an $r$-partite graph bound (Conjecture~4.48). We settle the first three and establish partial results and structural obstructions for the fourth.
+In his survey \emph{Beyond graph energy: Norms of graphs and matrices} (Linear Algebra Appl.\ 506, 2016, 82 to 138), Nikiforov posed four extremal conjectures for Schatten $p$-norms in the regime $p > 2$: a fixed-size graph bound (Conjecture~4.27), a fixed-order graph bound (Conjecture~4.28), a complex $r$-partite matrix bound (Conjecture~4.42), and an $r$-partite graph bound (Conjecture~4.48). We settle Conjecture~4.28 affirmatively, refute Conjectures~4.27 and~4.42, and establish partial results and structural obstructions for Conjecture~4.48.
 
 First, we prove Conjecture~4.28 in full: for every integer $n \ge 2$, every real $p > 2$, and every simple graph $G \ne K_n$ of order $n$, $\|G\|_p < \|K_n\|_p$. The proof is elementary and uniform in $p > 2$, combining Stanley's bound for $\bar{m} \ge (n-1)/2$ with Hong's bound, a truncated spectral excess function $f_p(t) = \max(0, |t|^p - t^2)$, rank-one Cauchy interlacing on $A(G) = J_n - (I_n + A(\overline{G}))$, a positive-eigenvalue count, and $(3/5, 2/5)$ weighted AM-GM.
 
 Second, we refute Conjecture~4.27 for every integer size $2 \le m \le 17$ on an exact interval $p \in (2, p_*(m))$ via complete bipartite graphs $K_{a,b}$ ($ab = m$), including $p = 4$ and $p = 5$ at $m = 2$, exact equality $\|K_{1,3}\|_4 = \|K_3\|_4$ at $m = 3$, $p = 3$ at $m = 4$, and triangular sizes $m \in \{3, 6, 10, 15\}$. Conversely, every bipartite graph of size $m \ge 18$ strictly satisfies Conjecture~4.27 for all $p > 2$. Thus Conjecture~4.27 is false even though Conjecture~4.28, which Nikiforov noted would follow from it, holds unconditionally.
 
-Third, we refute Conjecture~4.42 for $r \in \{3, 4, 5\}$ and every order $n \ge r$ via skew-symmetric families $S_3(T_3(n))$, real $S_4(T_4(n))$ and complex rank-two $B_4(T_4(n))$ (with an exact classification of all $2^{12} = 4096$ real signings of $K_4$), and a 12th-root-of-unity matrix $A_5(T_5(n))$; multiplying $S_3$ and $S_4$ by $i$ refutes the Hermitian variant as well. On the positive side, we prove the inequality of Conjecture~4.42 for $r = 2$ and all $p > 2$ while correcting its equality characterization to diagonal-unitary equivalence $A = D_1 A(T_2(n)) D_2$, and we prove the inequality for all $r \ge 2$ at even integers $p = 2k$ ($k \ge 2$).
+Third, we refute Conjecture~4.42 for $r \in \{3, 4, 5\}$ and every order $n \ge r$ via skew-symmetric families $S_3(T_3(n))$, real $S_4(T_4(n))$ and complex rank-two $B_4(T_4(n))$ (with an exact classification of all $2^{12} = 4096$ real signings of $K_4$), and a 12th-root-of-unity matrix $A_5(T_5(n))$; multiplying $S_3$ and $S_4$ by $i$ refutes the Hermitian variant as well. On the positive side, we prove the inequality of Conjecture~4.42 for $r = 2$ and all $p > 2$ while correcting its equality characterization to diagonal-unitary equivalence $A = D_1 A(T_2(n)) D_2$, and we prove the inequality for all $r \ge 2$ at even integers $p = 2k$ ($k \ge 2$); the cases $r \ge 6$ and the real-symmetric variant remain open.
 
 Fourth, we prove Conjecture~4.48 for $r = 2$ (all $p > 2$), all $r \ge 2$ at even $p = 2k$, and complete tripartite graphs of order $n = 3k$ at all $p \ge 4$, and show via $K_{15,13,9} \to K_{14,13,10}$ that squared singular values fail weak majorization under Robin Hood transfers even though $\|K_{14,13,10}\|_p > \|K_{15,13,9}\|_p$ for every $p \ge 2$.
 \end{abstract}
@@ -141,7 +141,7 @@ Let $n \ge r \ge 2$ and $p > 2$, and let $A$ be an $n \times n$ complex $r$-part
 \|S_3(T_3(n))\|_4 &= \|T_3(n)\|_4, \qquad \|S_3(T_3(n))\|_p < \|T_3(n)\|_p \quad (p > 4).
 \end{align*}
 Thus $S_3(T_3(n))$ refutes~\eqref{eq:conj442} on $(2, 4)$, attains nontrivial signed equality at $p = 4$ (outside the diagonal-unitary orbit of $A(T_3(n))$), and refutes the sufficiency of $|A| = A(T_3(n))$ for all $n \ge 3$ and all $p > 4$ (including every even integer $p = 2k \ge 6$). Moreover, for every $n \ge 4$, flipping a single nonzero off-diagonal entry $a_{v,w}$ (so $v$ and $w$ lie in distinct parts, with at least one of $v, w$ belonging to a part of size at least~$2$) in $A(T_3(n))$ yields $|A| = A(T_3(n))$ with $\|A\|_4 < \|T_3(n)\|_4$, refuting sufficiency at $p = 4$ as well.
-\item[(d)] \emph{(Refutation for $r = 4$, every $n \ge 4$, over both $\mathbb{R}$ and $\mathbb{C}$).} Over $\mathbb{C}$, blowing up the exact Pfaffian-zero skew-symmetric cube-root-of-unity matrix $B_4$ onto $T_4(n)$ yields a rank-two matrix $B_4(T_4(n))$ with nonzero singular values $\sqrt{e(T_4(n))}$ (multiplicity~$2$) that strictly violates~\eqref{eq:conj442} on a nonempty interval $(2, p_*^{\mathbb{C}}(4, n))$ for every $n \ge 4$ (with $p_*^{\mathbb{C}}(4, 4k) \approx 2.73628$). Over $\mathbb{R}$, blowing up the real skew-symmetric transitive tournament matrix $S_4$ onto $T_4(n)$ strictly violates~\eqref{eq:conj442} on a nonempty interval $(2, p_*^{\mathbb{R}}(4, n))$ for every $n \ge 4$ (with $p_*^{\mathbb{R}}(4, 4k) \approx 2.09981$). Moreover, an exhaustive exact classification of all $2^{12} = 4096$ real zero-diagonal $4 \times 4$ matrices with off-diagonal entries in $\{\pm 1\}$ (all real signings of $K_4$) yields exactly $6$ distinct characteristic polynomials of $A^T A$, with the $384$ matrices sharing the spectrum $(\sqrt{2}+1, \sqrt{2}+1, \sqrt{2}-1, \sqrt{2}-1)$ of $S_4$ being the unique class satisfying $d(A) > d(K_4)$.
+\item[(d)] \emph{(Refutation for $r = 4$, every $n \ge 4$, over both $\mathbb{R}$ and $\mathbb{C}$).} Over $\mathbb{C}$, blowing up the exact Pfaffian-zero skew-symmetric sixth-root-of-unity matrix $B_4$ (with off-diagonal entries in $\{\pm 1, \pm \omega, \pm \omega^2\}$, $\omega = e^{2\pi i/3}$) onto $T_4(n)$ yields a rank-two matrix $B_4(T_4(n))$ with nonzero singular values $\sqrt{e(T_4(n))}$ (multiplicity~$2$) that strictly violates~\eqref{eq:conj442} on a nonempty interval $(2, p_*^{\mathbb{C}}(4, n))$ for every $n \ge 4$ (with $p_*^{\mathbb{C}}(4, 4k) \approx 2.73628$). Over $\mathbb{R}$, blowing up the real skew-symmetric transitive tournament matrix $S_4$ onto $T_4(n)$ strictly violates~\eqref{eq:conj442} on a nonempty interval $(2, p_*^{\mathbb{R}}(4, n))$ for every $n \ge 4$ (with $p_*^{\mathbb{R}}(4, 4k) \approx 2.09981$). Moreover, an exhaustive exact classification of all $2^{12} = 4096$ real zero-diagonal $4 \times 4$ matrices with off-diagonal entries in $\{\pm 1\}$ (all real signings of $K_4$) yields exactly $6$ distinct characteristic polynomials of $A^T A$, with the $384$ matrices sharing the singular values $(\sqrt{2}+1, \sqrt{2}+1, \sqrt{2}-1, \sqrt{2}-1)$ of $S_4$ being the unique class satisfying $d(A) > d(K_4)$.
 \item[(e)] \emph{(Refutation for $r = 5$, every $n \ge 5$).} Blowing up the explicit 12th-root-of-unity skew-symmetric matrix $A_5$ onto $T_5(n)$ with part assignment in vertex order $(0, 1, 4, 2, 3)$ yields a matrix $A_5(T_5(n))$ with explicit closed-form quadratic singular values that strictly violates~\eqref{eq:conj442} on a nonempty interval $(2, p_*^{A_5}(5, n))$ for every $n \ge 5$ (with $p_*^{A_5}(5, 5k) \approx 2.00445$).
 \end{enumerate}
 \end{theorem}
@@ -156,7 +156,7 @@ Let $n \ge r \ge 2$, $p > 2$, and let $G \ne T_r(n)$ be an $r$-partite graph of 
 \end{theorem}
 
 \begin{proposition}[Failure of Weak Majorization under Robin Hood Transfers]\label{prop:majorization}
-Under the Robin Hood transfer $K_{15,13,9} \to K_{14,13,10}$, the sum of the two largest squared singular values strictly decreases by more than $4.85$, while $\|K_{14,13,10}\|_p > \|K_{15,13,9}\|_p$ holds for every real $p \ge 2$.
+Under the Robin Hood transfer $K_{15,13,9} \to K_{14,13,10}$, the sum of the two largest squared singular values strictly decreases by more than $4.85$, so the weak majorization $\sigma^2(K_{15,13,9}) \prec_w \sigma^2(K_{14,13,10})$ fails (while the reverse relation fails trivially because $\sum \sigma_i^2 = 2e$ strictly increases from $894$ to $904$), even though $\|K_{14,13,10}\|_p > \|K_{15,13,9}\|_p$ holds for every real $p \ge 2$.
 \end{proposition}
 
 \section{Self-Contained Spectral Preliminaries}\label{sec:prelim}
@@ -181,14 +181,14 @@ so $x_u \le S / (\lambda_1 + 1)$. Summing $\lambda_1 x_u = \sum_{v \sim u} x_v$ 
 Dividing by $S > 0$ yields $\lambda_1(\lambda_1 + 1) \le 2m$, hence $\lambda_1 \le L(m)$.
 \end{proof}
 
-\begin{lemma}[Hong's bound for $\delta(G) \ge 1$; cf.~\cite{Hong1988}]\label{lem:hong}
+\begin{lemma}[Hong's bound for $\delta(G) \ge 1$~\cite{Hong1988,Hong1993}]\label{lem:hong}
 If $G$ is a simple graph of order $n$ and size $m$ with minimum degree $\delta(G) \ge 1$, then
 \[
 \lambda_1(G)^2 \le 2m - n + 1.
 \]
 \end{lemma}
 \begin{proof}
-Hong~\cite{Hong1988} established this bound for connected graphs; the following self-contained proof shows that $\delta(G) \ge 1$ suffices. Let $x = (x_1, \dots, x_n)^T$ be a unit eigenvector for $\lambda_1 = \lambda_1(G)$. For each vertex $u$, Cauchy-Schwarz gives
+Hong established this bound for connected graphs in~\cite{Hong1988} and extended it to graphs without isolated vertices ($\delta(G) \ge 1$) in~\cite{Hong1993}; we include a short self-contained proof. Let $x = (x_1, \dots, x_n)^T$ be a unit eigenvector for $\lambda_1 = \lambda_1(G)$. For each vertex $u$, Cauchy-Schwarz gives
 \[
 \lambda_1^2 x_u^2 = \left(\sum_{v \sim u} x_v\right)^2 \le d_u \sum_{v \sim u} x_v^2.
 \]
@@ -273,9 +273,9 @@ d_{T_r, \rho}(\varepsilon) &:= \lambda_+^2 \ln \lambda_+ + |\lambda_-|^2 \ln |\l
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-For~(a), Lemma~\ref{lem:blowup} applied to $M = J_r - I_r$ gives $D M D = s s^T - \diag(n_1, \dots, n_r) = Q$. By the matrix determinant lemma, $\det(\lambda I_r + \diag(n_i) - s s^T) = (\prod_i (\lambda + n_i))(1 - \sum_i n_i/(\lambda + n_i))$. Setting $\lambda = 0$ gives $\det(-Q) = (1 - r)\prod_{i=1}^r n_i \ne 0$, so $Q$ is nonsingular. Because $s s^T$ is rank-one PSD, Corollary~4.3.9 of~\cite{HornJohnson} interlaces the eigenvalues of $Q$ with those of $-\diag(n_1, \dots, n_r)$: at least $r - 1$ eigenvalues of $Q$ are strictly negative, while $\lambda_1(Q) > 0$ (as $Q$ is nonzero nonnegative). If $c$ appears $k \ge 2$ times among $n_i$, the orthogonal complement of $s$ inside those $k$ coordinates has dimension $k - 1$ and lies in the $(-c)$-eigenspace of $Q$. Expanding for $r = 3$ gives $\lambda^3 - (n_1 n_2 + n_2 n_3 + n_3 n_1)\lambda - 2 n_1 n_2 n_3$.
+For~(a), Lemma~\ref{lem:blowup} applied to $M = J_r - I_r$ gives $D M D = s s^T - \diag(n_1, \dots, n_r) = Q$. By the matrix determinant lemma, $\det(\lambda I_r + \diag(n_i) - s s^T) = (\prod_i (\lambda + n_i))(1 - \sum_i n_i/(\lambda + n_i))$. Setting $\lambda = 0$ gives $\det(-Q) = (1 - r)\prod_{i=1}^r n_i \ne 0$, so $Q$ is nonsingular. Because $s s^T$ is rank-one PSD, Corollary~4.3.9 of~\cite{HornJohnson} interlaces the eigenvalues of $Q$ with those of $-\diag(n_1, \dots, n_r)$: at least $r - 1$ eigenvalues of $Q$ are strictly negative, while $\lambda_1(Q) > 0$ because $Q \ne 0$ is real symmetric with $\Tr(Q) = 0$. If the distinct part sizes are $d_1, \dots, d_s$ with multiplicities $k_1, \dots, k_s \ge 1$, then factoring $\det(\lambda I_r - Q) = \big(\prod_{j=1}^s (\lambda + d_j)^{k_j - 1}\big)\, P(\lambda)$ leaves $P(\lambda) := \prod_{j=1}^s (\lambda + d_j) - \sum_{j=1}^s k_j d_j \prod_{\ell \ne j} (\lambda + d_\ell)$, which satisfies $P(-d_m) = -k_m d_m \prod_{\ell \ne m}(d_\ell - d_m) \ne 0$ for every $m \in [s]$; hence $-d_m$ has exact multiplicity $k_m - 1$ as an eigenvalue of $Q$. Expanding for $r = 3$ gives $\lambda^3 - (n_1 n_2 + n_2 n_3 + n_3 n_1)\lambda - 2 n_1 n_2 n_3$.
 
-For~(b), if $\rho = 0$ then $q^{-1} Q = J_r - I_r$ has eigenvalues $r - 1$ (once) and $-1$ ($r - 1$ times), giving $d_{T_r, 0}(\varepsilon) = (r - 1)^2 \ln(r - 1)$. If $1 \le \rho \le r - 1$, scaling $Q$ by $1/q$ yields $\rho$ entries $a$ and $r - \rho$ entries $1$. By part~(a), $-a$ has multiplicity $\rho - 1$ and $-1$ has multiplicity $r - \rho - 1$. The remaining two eigenvalues satisfy $\frac{\rho a}{\lambda + a} + \frac{(r - \rho)}{\lambda + 1} = 1$, which clears to $\lambda^2 - [(\rho - 1)a + (r - 1 - \rho)]\lambda - (r - 1)a = 0$, giving~\eqref{eq:turan_2x2} and~\eqref{eq:dTr_formula} (since $1^2 \ln 1 = 0$).
+For~(b), if $\rho = 0$ then $q^{-1} Q = J_r - I_r$ has eigenvalues $r - 1$ (once) and $-1$ ($r - 1$ times), giving $d_{T_r, 0}(\varepsilon) = (r - 1)^2 \ln(r - 1)$. If $1 \le \rho \le r - 1$, scaling $Q$ by $1/q$ yields distinct part sizes $a > 1$ with multiplicities $\rho$ and $r - \rho$. By part~(a), $-a$ and $-1$ have exact multiplicities $\rho - 1$ and $r - \rho - 1$, respectively, and the remaining two eigenvalues are the roots of the cleared secular polynomial $P(\lambda) = (\lambda + a)(\lambda + 1) - \rho a(\lambda + 1) - (r - \rho)(\lambda + a) = \lambda^2 - \tau\lambda - (r - 1)a$ (directly, $P(-a) = \rho a \varepsilon > 0$ and $P(-1) = -(r - \rho)\varepsilon < 0$, confirming neither root equals $-a$ or $-1$), giving~\eqref{eq:turan_2x2} and~\eqref{eq:dTr_formula} (since $1^2 \ln 1 = 0$).
 
 For~(c), every $K_{a,b} \cup \overline{K_s}$ has nonzero eigenvalues $\pm\sqrt{ab}$. Conversely, if a bipartite graph $G$ has a single positive eigenvalue, it can have only one nontrivial connected component $H$ (since each nontrivial component has a positive eigenvalue). If $H$ were not complete bipartite, take a shortest path $x_0 x_1 \dots x_{2k+1}$ ($k \ge 1$) between two nonadjacent vertices in opposite color classes; its first four vertices $x_0 x_1 x_2 x_3$ induce a $P_4$, whose two positive eigenvalues $(\sqrt{5} \pm 1)/2 > 0$ contradict Cauchy interlacing.
 \end{proof}
@@ -408,7 +408,7 @@ Let $G$ be any bipartite graph of size $m \ge 1$. Because the adjacency spectrum
 \begin{equation}\label{eq:bip_upper}
 \|G\|_p^p = 2\sum_{i=1}^k \mu_i^p \le 2\left(\sum_{i=1}^k \mu_i^2\right)^{p/2} = 2m^{p/2},
 \end{equation}
-with equality if and only if $k = 1$, which by Lemma~\ref{lem:multipartite_spec}(c) holds if and only if $G = K_{a,b} \cup \overline{K_s}$ with $ab = m$ (in particular, $G = K_{1,m}$).
+with equality if and only if $k = 1$, which by Lemma~\ref{lem:multipartite_spec}(c) holds if and only if $G = K_{a,b} \cup \overline{K_s}$ with $ab = m$ (e.g., $G = K_{1,m}$).
 
 For $m \ge 2$, define
 \[
@@ -442,7 +442,13 @@ Direct rational enclosures establish the threshold signs:
 \begin{itemize}
 \item For $m = 17$: $L(17) = (\sqrt{137} - 1)/2 \in (5.35234, 5.35235)$, so $L(17)^2 \ln L(17) < 48.058 < 48.164 < 17 \ln 17$, giving $g_{17}'(2) \in (-0.10718, -0.10717) < 0$.
 \item For $m = 18$: $L(18) = (\sqrt{145} - 1)/2 \in (5.52079, 5.52080)$, so $L(18)^2 \ln L(18) > 52.074 > 52.027 > 18 \ln 18$, giving $g_{18}'(2) \in (0.04770, 0.04771) > 0$.
-\item For $m \in \{2, 3, 4, 5\}$: $g_2'(2) < -0.299$, $g_3'(2) = 4\ln 2 - 3\ln 3 < -0.523$, $g_4'(2) < -0.683$, and $g_5'(2) < -0.793$ (all certified in \path{verify/verify_zero_float.py}, which verifies every $2 \le m \le 18$).
+\item For $m \in \{2, 3, 4, 5\}$: direct rational enclosures (certified in \path{verify/verify_zero_float.py}, which verifies every $2 \le m \le 18$) give
+\begin{align*}
+L(2) &\in (1.56155, 1.56156), & L(2)^2\ln L(2) &< 1.0868 < 1.3862 < 2\ln 2 \;\; (g_2'(2) < -0.2995), \\
+L(3) &= 2, & 4\ln 2 &< 2.7726 < 3.2958 < 3\ln 3 \;\; (g_3'(2) < -0.5232), \\
+L(4) &\in (2.37228, 2.37229), & L(4)^2\ln L(4) &< 4.8616 < 5.5451 < 4\ln 4 \;\; (g_4'(2) < -0.6836), \\
+L(5) &\in (2.70156, 2.70157), & L(5)^2\ln L(5) &< 7.2535 < 8.0471 < 5\ln 5 \;\; (g_5'(2) < -0.7937).
+\end{align*}
 \end{itemize}
 Since $L(6) = 3$ and $h$ is strictly increasing on $[3, \infty)$, $h(L(17)) < 0$ implies $h(L(m)) < 0$ (and hence $g_m'(2) < 0$) for all $6 \le m \le 17$, while $h(L(18)) = (2/L(18))\, g_{18}'(2) > 0$ and $L(m) \ge L(18) > 5.52 > 3$ imply $h(L(m)) > 0$ and hence $g_m'(2) > 0$ for every integer $m \ge 18$. This proves part~(b) and the full $2 \le m \le 17$ refutation in part~(a).
 
@@ -647,7 +653,7 @@ where $d_{T_5, \rho}(\varepsilon)$ is given by~\eqref{eq:turan_2x2} and~\eqref{e
 \end{proof}
 
 \begin{remark}[Open problems for $r \ge 6$ and real-symmetric matrices]\label{rem:r6}
-Numerical optimization over zero-diagonal unimodular complex matrices at $n = r \in \{6, 7\}$ targeting the $p \to 2^+$ derivative $d(A)$ finds no matrix exceeding $d(K_r) = (r-1)^2 \ln(r-1)$. It remains open whether Conjecture~4.42 holds for all $r \ge 6$, $n \ge r$, and $p > 2$. Likewise, all counterexamples in Theorem~\ref{thm:442}(c) to~(e) are skew-symmetric (or complex Hermitian upon multiplying $S_3, S_4$ by $i$); the restricted real-symmetric variant of Conjecture~4.42 ($A = A^T \in \mathbb{R}^{n \times n}$, $\|A\|_{\max} \le 1$) remains open for $r \ge 3$ and non-even $p > 2$.
+Heuristic multi-start numerical optimization over zero-diagonal unimodular complex matrices at $n = r \in \{6, 7\}$ targeting the $p \to 2^+$ derivative $d(A)$ finds no matrix exceeding $d(K_r) = (r-1)^2 \ln(r-1)$. It remains open whether Conjecture~4.42 holds for all $r \ge 6$, $n \ge r$, and $p > 2$. Likewise, all counterexamples in Theorem~\ref{thm:442}(c) to~(e) are skew-symmetric (or complex Hermitian upon multiplying $S_3, S_4$ by $i$); the restricted real-symmetric variant of Conjecture~4.42 ($A = A^T \in \mathbb{R}^{n \times n}$, $\|A\|_{\max} \le 1$) remains open for $r \ge 3$ and non-even $p > 2$.
 \end{remark}
 
 \section{Partial Resolution and Obstructions for Conjecture~4.48}\label{sec:conj448}
@@ -704,7 +710,7 @@ bracketing its three roots in $(24.317, 24.318)$, $(-14.029, -14.028)$, and $(-1
 \end{align*}
 bracketing its three roots in $(24.505, 24.506)$, $(-13.518, -13.517)$, and $(-10.989, -10.988)$. Thus $u_2 \in (24.505^2, 24.506^2)$, $v_2 \in (13.517^2, 13.518^2)$, and $w_2 \in (10.988^2, 10.989^2)$, giving $\sigma_1^2 + \sigma_2^2 = 904 - w_2 < 904 - 10.988^2 = 783.2639$.
 \end{itemize}
-Thus $\sigma_1^2 + \sigma_2^2$ drops by more than $4.85$ under $(15, 13, 9) \to (14, 13, 10)$, ruling out weak majorization of squared singular values (and likewise of unsquared singular values, since $x \mapsto x^2$ is convex and increasing on $[0, \infty)$) under Robin Hood transfers.
+Thus $\sigma_1^2 + \sigma_2^2$ drops by more than $4.85$ under $(15, 13, 9) \to (14, 13, 10)$, ruling out the weak majorization $\sigma^2(K_{15,13,9}) \prec_w \sigma^2(K_{14,13,10})$ (while the reverse relation fails trivially because $2e$ strictly increases from $894$ to $904$, and likewise weak majorization of unsquared singular values fails since $x \mapsto x^2$ is convex and increasing on $[0, \infty)$).
 
 Nevertheless, $\|G_2\|_p > \|G_1\|_p$ holds for every real $p \ge 2$:
 \begin{itemize}
@@ -839,6 +845,11 @@ On the spectrum of a complete multipartite graph,
 Y.~Hong,
 A bound on the spectral radius of graphs,
 \emph{Linear Algebra and its Applications} \textbf{108} (1988), 135 to 139.
+
+\bibitem{Hong1993}
+Y.~Hong,
+Bounds of eigenvalues of graphs,
+\emph{Discrete Mathematics} \textbf{123} (1993), 65 to 74.
 
 \bibitem{HornJohnson}
 R.~A.~Horn and C.~R.~Johnson,
