@@ -283,7 +283,7 @@ d_{T_r, \rho}(\varepsilon) := \begin{cases}
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-For~(a), Lemma~\ref{lem:blowup} applied to $M = J_r - I_r$ gives $D M D = s s^T - \diag(n_1, \dots, n_r) = Q$. By the matrix determinant lemma, $\det(\lambda I_r + \diag(n_i) - s s^T) = (\prod_i (\lambda + n_i))(1 - \sum_i n_i/(\lambda + n_i))$. Setting $\lambda = 0$ gives $\det(-Q) = (1 - r)\prod_{i=1}^r n_i \ne 0$, so $Q$ is nonsingular. Because $s s^T$ is rank-one PSD, Corollary~4.3.9 of~\cite{HornJohnson} interlaces the eigenvalues of $Q$ with those of $-\diag(n_1, \dots, n_r)$: at least $r - 1$ eigenvalues of $Q$ are strictly negative, while $\lambda_1(Q) > 0$ because $Q \ne 0$ is real symmetric with $\Tr(Q) = 0$. If the distinct part sizes are $d_1, \dots, d_s$ with multiplicities $k_1, \dots, k_s \ge 1$, then factoring $\det(\lambda I_r - Q) = \big(\prod_{j=1}^s (\lambda + d_j)^{k_j - 1}\big)\, P(\lambda)$ leaves $P(\lambda) := \prod_{j=1}^s (\lambda + d_j) - \sum_{j=1}^s k_j d_j \prod_{\ell \ne j} (\lambda + d_\ell)$, which satisfies $P(-d_m) = -k_m d_m \prod_{\ell \ne m}(d_\ell - d_m) \ne 0$ for every $m \in [s]$; hence $-d_m$ has exact multiplicity $k_m - 1$ as an eigenvalue of $Q$. Expanding for $r = 3$ gives $\lambda^3 - (n_1 n_2 + n_2 n_3 + n_3 n_1)\lambda - 2 n_1 n_2 n_3$.
+For~(a), Lemma~\ref{lem:blowup} applied to $M = J_r - I_r$ gives $D M D = s s^T - \diag(n_1, \dots, n_r) = Q$. By the matrix determinant lemma, $\det(\lambda I_r + \diag(n_i) - s s^T) = (\prod_i (\lambda + n_i))(1 - \sum_i n_i/(\lambda + n_i))$. Setting $\lambda = 0$ gives $\det(-Q) = (1 - r)\prod_{i=1}^r n_i \ne 0$, so $Q$ is nonsingular. Because $s s^T$ is rank-one PSD, Corollary~4.3.9 of~\cite{HornJohnson} interlaces the eigenvalues of $Q$ with those of $-\diag(n_1, \dots, n_r)$: at least $r - 1$ eigenvalues of $Q$ are strictly negative, while $\lambda_1(Q) > 0$ because $Q \ne 0$ is real symmetric with $\Tr(Q) = 0$. If the distinct part sizes are $c_1, \dots, c_s$ with multiplicities $k_1, \dots, k_s \ge 1$, then factoring $\det(\lambda I_r - Q) = \big(\prod_{j=1}^s (\lambda + c_j)^{k_j - 1}\big)\, P(\lambda)$ leaves $P(\lambda) := \prod_{j=1}^s (\lambda + c_j) - \sum_{j=1}^s k_j c_j \prod_{\ell \ne j} (\lambda + c_\ell)$, which satisfies $P(-c_m) = -k_m c_m \prod_{\ell \ne m}(c_\ell - c_m) \ne 0$ for every $m \in [s]$; hence $-c_m$ has exact multiplicity $k_m - 1$ as an eigenvalue of $Q$. Expanding for $r = 3$ gives $\lambda^3 - (n_1 n_2 + n_2 n_3 + n_3 n_1)\lambda - 2 n_1 n_2 n_3$.
 
 For~(b), if $\rho = 0$ then $q^{-1} Q = J_r - I_r$ has eigenvalues $r - 1$ (once) and $-1$ ($r - 1$ times), giving $d_{T_r, 0}(\varepsilon) = (r - 1)^2 \ln(r - 1)$. If $1 \le \rho \le r - 1$, scaling $Q$ by $1/q$ yields distinct part sizes $a > 1$ with multiplicities $\rho$ and $r - \rho$. By part~(a), $-a$ and $-1$ have exact multiplicities $\rho - 1$ and $r - \rho - 1$, respectively, and the remaining two eigenvalues are the roots of the cleared secular polynomial $P(\lambda) = (\lambda + a)(\lambda + 1) - \rho a(\lambda + 1) - (r - \rho)(\lambda + a) = \lambda^2 - \tau\lambda - (r - 1)a$ (directly, $P(-a) = \rho a \varepsilon > 0$ and $P(-1) = -(r - \rho)\varepsilon < 0$, confirming neither root equals $-a$ or $-1$), giving~\eqref{eq:turan_2x2} and~\eqref{eq:dTr_formula} (since $1^2 \ln 1 = 0$).
 
@@ -414,9 +414,9 @@ Thus~\eqref{eq:C53_A} holds in every case, completing the proof of Theorem~\ref{
 \section{Refutation and Exact Bipartite Phase Transition for Conjecture~4.27}\label{sec:conj427}
 
 \begin{proof}[Proof of Theorem~\ref{thm:427}]
-Let $G$ be any bipartite graph of size $m \ge 1$. Because the adjacency spectrum of $G$ is symmetric about $0$, let $\mu_1 \ge \dots \ge \mu_k > 0$ be its strictly positive eigenvalues, so $\sum_{i=1}^k \mu_i^2 = m$. For every $p > 2$,
+Let $G$ be any bipartite graph of size $m \ge 1$. Because the adjacency spectrum of $G$ is symmetric about $0$, let $\beta_1 \ge \dots \ge \beta_k > 0$ be its strictly positive eigenvalues, so $\sum_{i=1}^k \beta_i^2 = m$. For every $p > 2$,
 \begin{equation}\label{eq:bip_upper}
-\|G\|_p^p = 2\sum_{i=1}^k \mu_i^p \le 2\left(\sum_{i=1}^k \mu_i^2\right)^{p/2} = 2m^{p/2},
+\|G\|_p^p = 2\sum_{i=1}^k \beta_i^p \le 2\left(\sum_{i=1}^k \beta_i^2\right)^{p/2} = 2m^{p/2},
 \end{equation}
 with equality if and only if $k = 1$, which by Lemma~\ref{lem:multipartite_spec}(c) holds if and only if $G = K_{a,b} \cup \overline{K_s}$ with $ab = m$ (e.g., $G = K_{1,m}$).
 
@@ -461,8 +461,10 @@ L(5) &\in (2.70156, 2.70157), & L(5)^2\ln L(5) &< 7.2535 < 8.0471 < 5\ln 5 \;\; 
 \end{align*}
 \end{itemize}
 Since $L(6) = 3$ and $h$ is strictly increasing on $[3, \infty)$, $h(L(17)) < 0$ implies $h(L(m)) < 0$ (and hence $g_m'(2) < 0$) for all $6 \le m \le 17$, while $h(L(18)) = (2/L(18))\, g_{18}'(2) > 0$ and $L(m) \ge L(18) > 5.52 > 3$ imply $h(L(m)) > 0$ and hence $g_m'(2) > 0$ for every integer $m \ge 18$. This proves part~(b) and the full $2 \le m \le 17$ refutation in part~(a).
+\end{proof}
 
-Finally, we verify the explicit integer-$p$ and non-bipartite witnesses in Corollary~\ref{cor:427_witnesses} directly:
+\begin{proof}[Proof of Corollary~\ref{cor:427_witnesses}]
+The triangular-size refutations for $m \in \{3, 6, 10, 15\}$ are immediate instances of Theorem~\ref{thm:427}(a). We verify the remaining explicit integer-$p$ and non-bipartite witnesses directly:
 \begin{itemize}
 \item \emph{$m = 2$, $p = 4$ and $p = 5$ ($P_3 = K_{1,2}$):} $L(2) = (\sqrt{17} - 1)/2$ satisfies $L(2)^2 = 4 - L(2)$, whence $L(2)^4 + L(2) = 24 - 4\sqrt{17}$ and $L(2)^5 + L(2) = 30 L(2) - 36 = 15\sqrt{17} - 51 \approx 10.8466$. At $p = 4$, $\|P_3\|_4^4 = 8 > 24 - 4\sqrt{17} \iff 4\sqrt{17} > 16 \iff 272 > 256$. At $p = 5$, $\|P_3\|_5^5 = 8\sqrt{2} > 15\sqrt{17} - 51 \iff 51 + 8\sqrt{2} > 15\sqrt{17} \iff 816\sqrt{2} > 1096 \iff 102\sqrt{2} > 137 \iff 2 \cdot 102^2 = 20808 > 18769 = 137^2$.
 \item \emph{$m = 3$, $p \in (2, 4]$ ($K_{1,3}$ vs.\ $K_3$):} Here $L(3) = 2$, $\|K_3\|_p^p = 2^p + 2$, and $\|K_{1,3}\|_p^p = 2 \cdot 3^{p/2}$. At $p = 4$, $2 \cdot 3^2 = 18 = 2^4 + 2$, so $p_*(3) = 4$: Conjecture~4.27 fails strictly on $(2, 4)$ and its equality characterization fails at $p = 4$ because $K_{1,3}$ is not complete.
@@ -473,7 +475,7 @@ Finally, we verify the explicit integer-$p$ and non-bipartite witnesses in Corol
 &= a^2\ln a + b^2\ln b - L(5)^2\ln L(5) \\
 &\in (0.00524, 0.00526) > 0,
 \end{align*}
-yielding strict violation on a nonempty open interval $(2, p_{\mathrm{nb}})$ (numerically $p_{\mathrm{nb}} \approx 2.01135$). \qedhere
+yielding strict violation on $(2, p_{\mathrm{nb}})$ with $p_{\mathrm{nb}} > 2$. Moreover, $p_{\mathrm{nb}} < \infty$ because $L(5) > 2.70 > 2.57 > a > b > 1$, so $L(5)^p + L(5) > a^p + b^p + 1 = \|K_{1,1,2}\|_p^p$ for all sufficiently large $p$ (numerically $p_{\mathrm{nb}} \approx 2.01135$). \qedhere
 \end{itemize}
 \end{proof}
 
@@ -543,7 +545,7 @@ S_3 := \begin{pmatrix} 0 & 1 & -1 \\ -1 & 0 & 1 \\ 1 & -1 & 0 \end{pmatrix}.
 \]
 Let $T_3(n) = K_{n_1, n_2, n_3}$ have part sizes $n_1, n_2, n_3 \ge 1$ and $e := e(T_3(n)) = n_1 n_2 + n_2 n_3 + n_3 n_1$. By Lemma~\ref{lem:blowup}, the nonzero singular values of $S_3(T_3(n))$ coincide with those of the $3 \times 3$ real skew-symmetric matrix $M := D S_3 D$. Since $M$ is $3 \times 3$ skew-symmetric and nonzero, Lemma~\ref{lem:skew_pair} yields singular values $(\sigma, \sigma, 0)$ with $2\sigma^2 = \|M\|_F^2 = 2e$, so $\sigma = \sqrt{e}$ and $\|S_3(T_3(n))\|_p^p = 2 e^{p/2}$.
 
-On the other hand, by Lemma~\ref{lem:multipartite_spec}(a), $T_3(n) = K_{n_1, n_2, n_3}$ has exactly three nonzero eigenvalues $\lambda_1 > 0 > \lambda_2 \ge \lambda_3$ with $\lambda_1 + \lambda_2 + \lambda_3 = 0$ and $\lambda_1^2 + \lambda_2^2 + \lambda_3^2 = 2e$. Setting $x := -\lambda_2$ and $y := -\lambda_3$, we have $0 < x \le y$, $\lambda_1 = x + y$, and $x^2 + xy + y^2 = e$. Consider the exact identity
+On the other hand, by Lemma~\ref{lem:multipartite_spec}(a), $T_3(n) = K_{n_1, n_2, n_3}$ has exactly three nonzero eigenvalues $\lambda_1 > 0 > \lambda_2 \ge \lambda_3$ with $\lambda_1 + \lambda_2 + \lambda_3 = 0$ and $\lambda_1^2 + \lambda_2^2 + \lambda_3^2 = 2e$. Setting $x := -\lambda_3$ and $y := -\lambda_2$, we have $x \ge y > 0$, $\lambda_1 = x + y$, and $x^2 + xy + y^2 = e$. Consider the exact identity
 \begin{equation}\label{eq:tri_p4}
 (x + y)^4 + x^4 + y^4 = 2(x^2 + xy + y^2)^2 = 2e^2.
 \end{equation}
@@ -597,7 +599,7 @@ S_4 := \begin{pmatrix}
 -1 & -1 & -1 & 0
 \end{pmatrix}.
 \]
-Direct multiplication yields $(S_4^T S_4)^2 - 6 S_4^T S_4 + I_4 = 0$ and $\Pf(S_4) = 1$. For any part sizes $n_1, n_2, n_3, n_4$, by Lemmas~\ref{lem:blowup} and~\ref{lem:skew_pair}, $M = D S_4 D$ has squared singular values $(u_1, u_1, u_2, u_2)$ given by the roots of $u^2 - T_1 u + T_2 = 0$, where $T_1 = e(T_4(n))$ and $T_2 = \Pf(M)^2 = n_1 n_2 n_3 n_4$. Scaling by $1/q$ for $n = 4q + \rho$ yields $T_{1, \rho}(\varepsilon) = e_{4, \rho}(\varepsilon)$, $T_{2, \rho}(\varepsilon) = a^\rho$, $u_{1,2}(\varepsilon) = \frac{1}{2}(T_{1,\rho}(\varepsilon) \pm \sqrt{T_{1,\rho}(\varepsilon)^2 - 4 T_{2,\rho}(\varepsilon)})$, and the explicit closed-form derivative difference
+Direct multiplication yields $(S_4^T S_4)^2 - 6 S_4^T S_4 + I_4 = 0$ and $\Pf(S_4) = 1$. For any part sizes $n_1, n_2, n_3, n_4$, by Lemmas~\ref{lem:blowup} and~\ref{lem:skew_pair}, $M = D S_4 D$ has squared singular values $(u_1, u_1, u_2, u_2)$ given by the roots of $u^2 - T_1 u + T_2 = 0$, where $T_1 = e(T_4(n))$ and $u_1^2 u_2^2 = \det(M^T M) = \det(M)^2 = \Pf(M)^4$ yields $T_2 = u_1 u_2 = \Pf(M)^2 = n_1 n_2 n_3 n_4$. Scaling by $1/q$ for $n = 4q + \rho$ yields $T_{1, \rho}(\varepsilon) = e_{4, \rho}(\varepsilon)$, $T_{2, \rho}(\varepsilon) = a^\rho$, $u_{1,2}(\varepsilon) = \frac{1}{2}(T_{1,\rho}(\varepsilon) \pm \sqrt{T_{1,\rho}(\varepsilon)^2 - 4 T_{2,\rho}(\varepsilon)})$, and the explicit closed-form derivative difference
 \begin{equation}\label{eq:DS4_def}
 D_{S_4, \rho}(\varepsilon) := u_1(\varepsilon)\ln u_1(\varepsilon) + u_2(\varepsilon)\ln u_2(\varepsilon) - d_{T_4, \rho}(\varepsilon).
 \end{equation}
@@ -687,23 +689,23 @@ Let $G \ne T_r(n)$ be an $r$-partite graph on (possibly empty) parts of sizes $n
 
 \medskip
 \noindent\textbf{Part (c) (Complete tripartite graphs, $n = 3k$, all real $p \ge 4$).}
-Let $G = K_{a,b,c} \ne T_3(3k)$ with $a \ge b \ge c \ge 0$, $a + b + c = 3k$, and $e := ab + bc + ca$. If $c = 0$ (bipartite), then $e = ab \le 9k^2/4 < 3k^2$, and $\|G\|_p^p = 2e^{p/2} < (3k^2)^{p/2} g_p(1/3) = \|T_3(3k)\|_p^p$, since $g_p(1/3) = (2^p + 2)/3^{p/2} = \psi(p/2) \ge \psi(2) = 2$ for all $p \ge 4$ by the convexity of $\psi$ established in Theorem~\ref{thm:442}(c). Assume now $a \ge b \ge c \ge 1$. By Lemma~\ref{lem:multipartite_spec}(a), the nonzero eigenvalues of $G$ are $\lambda_1 = x + y > 0$, $\lambda_2 = -y < 0$, and $\lambda_3 = -x < 0$ ($x \ge y > 0$) with $e = x^2 + xy + y^2$ and $2abc = xy(x+y)$. Setting $\theta := xy/e$, we have $\theta \le 1/3$ directly because $x^2 + y^2 \ge 2xy$ implies $e = x^2 + xy + y^2 \ge 3xy$ (and $\theta(T_3(3k)) = 1/3$). Writing $\|G\|_p^p = e^{p/2} g_p(\theta)$, where for $X^2 + XY + Y^2 = 1$ and $XY = \theta$ ($X \ge Y > 0$, $S := X + Y = \sqrt{1 + \theta}$),
+Let $G = K_{a,b,c} \ne T_3(3k)$ with $a \ge b \ge c \ge 0$, $a + b + c = 3k$, and $e := ab + bc + ca$. If $c = 0$ (bipartite), then $e = ab \le 9k^2/4 < 3k^2$, and $\|G\|_p^p = 2e^{p/2} < (3k^2)^{p/2} G_p(1/3) = \|T_3(3k)\|_p^p$, since $G_p(1/3) = (2^p + 2)/3^{p/2} = \psi(p/2) \ge \psi(2) = 2$ for all $p \ge 4$ by the convexity of $\psi$ established in Theorem~\ref{thm:442}(c). Assume now $a \ge b \ge c \ge 1$. By Lemma~\ref{lem:multipartite_spec}(a), the nonzero eigenvalues of $G$ are $\lambda_1 = x + y > 0$, $\lambda_2 = -y < 0$, and $\lambda_3 = -x < 0$ ($x \ge y > 0$) with $e = x^2 + xy + y^2$ and $2abc = xy(x+y)$. Setting $\theta := xy/e$, we have $\theta \le 1/3$ directly because $x^2 + y^2 \ge 2xy$ implies $e = x^2 + xy + y^2 \ge 3xy$ (and $\theta(T_3(3k)) = 1/3$). Writing $\|G\|_p^p = e^{p/2} G_p(\theta)$, where for $X^2 + XY + Y^2 = 1$ and $XY = \theta$ ($X \ge Y > 0$, $S := X + Y = \sqrt{1 + \theta}$),
 \[
-g_p(\theta) := S^p + X^p + Y^p.
+G_p(\theta) := S^p + X^p + Y^p.
 \]
-For $p = 4$, identity~\eqref{eq:tri_p4} gives $g_4(\theta) \equiv 2$. For $p > 4$ and $\theta \in (0, 1/3)$ (so $X > Y > 0$), implicit differentiation of $X + Y = S = \sqrt{1 + \theta}$ and $XY = \theta$ yields $S' = 1/(2S)$, $X' = (X/(2S) - 1)/(X - Y)$, and $Y' = (1 - Y/(2S))/(X - Y)$, whence
+For $p = 4$, identity~\eqref{eq:tri_p4} gives $G_4(\theta) \equiv 2$. For $p > 4$ and $\theta \in (0, 1/3)$ (so $X > Y > 0$), implicit differentiation of $X + Y = S = \sqrt{1 + \theta}$ and $XY = \theta$ yields $S' = 1/(2S)$, $X' = (X/(2S) - 1)/(X - Y)$, and $Y' = (1 - Y/(2S))/(X - Y)$, whence
 \[
-\frac{2S(X - Y)}{p}\, g_p'(\theta) = (X - Y)(X + Y)^{p-1} - X^p + Y^p - 2Y X^{p-1} + 2X Y^{p-1}.
+\frac{2S(X - Y)}{p}\, G_p'(\theta) = (X - Y)(X + Y)^{p-1} - X^p + Y^p - 2Y X^{p-1} + 2X Y^{p-1}.
 \]
 Setting $t := Y/X \in (0, 1)$ and dividing by $X^p > 0$ gives
 \[
-\frac{2S(X - Y)}{p X^p}\, g_p'(\theta) = \phi(p) - (1 + 2t), \qquad \phi(p) := (1 - t)(1 + t)^{p-1} + (2 + t) t^{p-1}.
+\frac{2S(X - Y)}{p X^p}\, G_p'(\theta) = \phi(p) - (1 + 2t), \qquad \phi(p) := (1 - t)(1 + t)^{p-1} + (2 + t) t^{p-1}.
 \]
-For fixed $t \in (0, 1)$, $\phi(p)$ is a positive linear combination of two exponential functions of $p$, hence strictly convex in $p$. Direct substitution shows $\phi(2) = (1 - t^2) + (2t + t^2) = 1 + 2t$ and $\phi(4) = (1 - t)(1 + 3t + 3t^2 + t^3) + (2 + t)t^3 = 1 + 2t$. Therefore $\phi(p) > 1 + 2t$ for all $p > 4$, so $g_p'(\theta) > 0$ on $(0, 1/3)$ and $g_p$ is strictly increasing on $(0, 1/3]$.
+For fixed $t \in (0, 1)$, $\phi(p)$ is a positive linear combination of two exponential functions of $p$, hence strictly convex in $p$. Direct substitution shows $\phi(2) = (1 - t^2) + (2t + t^2) = 1 + 2t$ and $\phi(4) = (1 - t)(1 + 3t + 3t^2 + t^3) + (2 + t)t^3 = 1 + 2t$. Therefore $\phi(p) > 1 + 2t$ for all $p > 4$, so $G_p'(\theta) > 0$ on $(0, 1/3)$ and $G_p$ is strictly increasing on $(0, 1/3]$.
 
-Now for any $K_{a,b,c} \ne T_3(3k)$, Tur\'an's theorem~\cite{Turan1941} gives $e < 3k^2 = e(T_3(3k))$, while $\theta \le 1/3 = \theta(T_3(3k))$. (The divisibility condition $n = 3k$ is essential to this argument: $\theta(K_{a,b,c}) = 1/3$ holds if and only if the cubic discriminant $4e^3 - 108(abc)^2$ vanishes, i.e., if and only if $a = b = c$.) Thus for all $p \ge 4$,
+Now for any $K_{a,b,c} \ne T_3(3k)$, Tur\'an's theorem~\cite{Turan1941} gives $e < 3k^2 = e(T_3(3k))$, while $\theta \le 1/3 = \theta(T_3(3k))$. (The divisibility condition $n = 3k$ is essential to this argument: $\theta = 1/3 \iff x = y \iff 2abc/e^{3/2} = \theta\sqrt{1+\theta} = 2/(3\sqrt{3}) \iff (ab + bc + ca)/3 = ((ab)(bc)(ca))^{1/3}$, which by AM-GM on $ab, bc, ca > 0$ holds if and only if $ab = bc = ca$, i.e., $a = b = c$.) Thus for all $p \ge 4$,
 \[
-\|K_{a,b,c}\|_p^p = e^{p/2} g_p(\theta) < e(T_3(3k))^{p/2} g_p(1/3) = \|T_3(3k)\|_p^p. \qedhere
+\|K_{a,b,c}\|_p^p = e^{p/2} G_p(\theta) < e(T_3(3k))^{p/2} G_p(1/3) = \|T_3(3k)\|_p^p. \qedhere
 \]
 \end{proof}
 
@@ -729,7 +731,7 @@ Thus $\sigma_1^2 + \sigma_2^2$ drops by more than $4.85$ under $(15, 13, 9) \to 
 
 Nevertheless, $\|G_2\|_p > \|G_1\|_p$ holds for every real $p \ge 2$:
 \begin{itemize}
-\item \emph{Case $p \ge 4$.} We have $e_2 = 452 > 447 = e_1$, and since $\theta\sqrt{1+\theta} = 2abc / e^{3/2}$ is strictly increasing in $\theta > 0$ and $3640^2 \cdot 447^3 > 3510^2 \cdot 452^3$ (verified in exact integer arithmetic and Lean~4), we have $\theta_2 > \theta_1$. By the monotonicity of $g_p$ proved in Theorem~\ref{thm:448}(c), $\|G_2\|_p^p = e_2^{p/2} g_p(\theta_2) > e_1^{p/2} g_p(\theta_1) = \|G_1\|_p^p$.
+\item \emph{Case $p \ge 4$.} We have $e_2 = 452 > 447 = e_1$, and since $\theta\sqrt{1+\theta} = 2abc / e^{3/2}$ is strictly increasing in $\theta > 0$ and $3640^2 \cdot 447^3 > 3510^2 \cdot 452^3$ (verified in exact integer arithmetic and Lean~4), we have $\theta_2 > \theta_1$. By the monotonicity of $G_p$ proved in Theorem~\ref{thm:448}(c), $\|G_2\|_p^p = e_2^{p/2} G_p(\theta_2) > e_1^{p/2} G_p(\theta_1) = \|G_1\|_p^p$.
 \item \emph{Case $p \in [2, 4]$.} Let $t := p/2 \in [1, 2]$ and $\alpha := t - 1 \in [0, 1]$. From the certified root brackets above, $u_2 - u_1 > 9$, $w_2 - w_1 > 14.8$, $v_1 - v_2 < 14.2$, $u_1 > 3 v_1$, and $w_1 > \frac{1}{2} v_1$. By the mean value theorem applied to the convex increasing function $s \mapsto s^t$,
 \begin{align*}
 \|G_2\|_p^p - \|G_1\|_p^p &= (u_2^t - u_1^t) + (w_2^t - w_1^t) - (v_1^t - v_2^t) \\
@@ -820,7 +822,7 @@ Table~\ref{tab:lean} lists the $20$ theorems proved in \path{lean/NikiforovSchat
 \toprule
 Theorem name & Formalized mathematical statement \\
 \midrule
-\texttt{amgm\_3\_5\_certificate} & $5^3 \cdot 15^2 > 12 \cdot 3^5$ ($3125 > 2916$) for $(3/5, 2/5)$ AM-GM \\
+\texttt{amgm\_3\_5\_certificate} & $5^5 > 12 \cdot 3^5$ ($3125 > 2916$) and $5^3 \cdot 15^2 > 3^3 \cdot 2^2 \cdot 3^5$ for AM-GM \\
 \texttt{conj428\_regime1\_edge\_bound} & $N(N+1) - 2\bar{m} \le N^2$ whenever $N \le 2\bar{m} \le N(N+1)$ \\
 \texttt{conj428\_n3\_P3\_strict} & $a^2 + 2 - 2a = (a - 1)^2 + 1$ for all $a \in \mathbb{Z}$ \\
 \texttt{conj428\_shifted\_poly\_identity} & Positive-coeff.\ identity in $\mathbb{Z}[a,b]$ for $((2a+5b)^2+b^2)^3 - 64b(a+3b)^5$ \\

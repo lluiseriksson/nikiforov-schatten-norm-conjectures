@@ -15,8 +15,9 @@ namespace NikiforovSchatten
 -- ============================================================================
 
 /-- Exact integer certificate for the (3/5, 2/5) weighted AM-GM inequality:
-    (5/3)^3 * (15/2)^2 = 3125/12 > 243 = 3^5, so u + 3 > 3 * u^(3/5) for all u > 0. -/
-theorem amgm_3_5_certificate : 5 ^ 3 * 15 ^ 2 > 12 * 3 ^ 5 := by
+    (5/3)^3 * (15/2)^2 = 5^5 / 12 = 3125/12 > 243 = 3^5 (equivalently 5^3 * 15^2 > 3^3 * 2^2 * 3^5),
+    so u + 3 > 3 * u^(3/5) for all u > 0. -/
+theorem amgm_3_5_certificate : 5 ^ 5 > 12 * 3 ^ 5 ∧ 5 ^ 3 * 15 ^ 2 > 3 ^ 3 * 2 ^ 2 * 3 ^ 5 := by
   decide
 
 /-- Exact integer core of Regime 1 (mbar >= N/2):
