@@ -35,7 +35,7 @@ First, we give a complete, elementary, closed-form proof of Conjecture~4.28: for
 
 Second, we refute Conjecture~4.27 for every integer size $2 \le m \le 17$ on an explicit interval $p \in (2, p_*(m))$ via stars $K_{1,m}$ and complete bipartite graphs, including the even integer $p = 4$ and $p = 5$ at $m = 2$, exact equality $\|K_{1,3}\|_4 = \|K_3\|_4$ at the triangular size $m = 3$ (breaking the conjectured equality characterization), $p = 3$ at $m = 4$, and triangular sizes $m \in \{3, 6, 10, 15\}$. Conversely, we prove that $m = 17$ is the exact bipartite phase transition: every bipartite graph of size $m \ge 18$ strictly satisfies Conjecture~4.27 for all $p > 2$. Notably, Nikiforov observed that Conjecture~4.27 would imply Conjecture~4.28; our results show that Conjecture~4.27 is false yet Conjecture~4.28 holds unconditionally.
 
-Third, we refute Conjecture~4.42 for $r = 3$, $r = 4$, and $r = 5$ for \emph{every} order $n \ge r$, while proving its positive cases for $r = 2$ (all $p > 2$, correcting Nikiforov's equality characterization to diagonal-unitary phase equivalence $A = D_1 A(T_2(n)) D_2$) and for all $r \ge 2$, $n \ge r$, and even integers $p = 2k$ ($k \ge 1$) via combinatorial Schur-concavity of closed walks. The counterexamples are: for $r = 3$, a real rank-two skew-symmetric Tur\'an matrix $S_3(T_3(n))$ beating $T_3(n)$ on all of $(2, 4)$ (which also attains nontrivial signed equality at $p = 4$ and refutes sufficiency of $|A| = A(T_3(n))$ for all $p > 4$, supplemented by a single-entry sign-flip sufficiency counterexample at $p = 4$ for all $n \ge 4$); for $r = 4$, both a real skew-symmetric transitive tournament family and a complex rank-two Pfaffian-zero cube-root-of-unity family (together with an exhaustive exact classification of all $2^{12} = 4096$ real zero-diagonal $4 \times 4$ matrices with off-diagonal entries in $\{\pm 1\}$); and for $r = 5$, an explicit 12th-root-of-unity skew-symmetric matrix with closed-form Pfaffians. Multiplying $S_3$ and $S_4$ by $i$ shows that even a Hermitian restriction would remain refuted for $r \in \{3, 4\}$.
+Third, we refute Conjecture~4.42 for $r = 3$, $r = 4$, and $r = 5$ for \emph{every} order $n \ge r$, while proving its positive cases for $r = 2$ (all $p > 2$, correcting Nikiforov's equality characterization to diagonal-unitary phase equivalence $A = D_1 A(T_2(n)) D_2$) and for all $r \ge 2$, $n \ge r$, and even integers $p = 2k$ ($k \ge 2$) via combinatorial Schur-concavity of closed walks. The counterexamples are: for $r = 3$, a real rank-two skew-symmetric Tur\'an matrix $S_3(T_3(n))$ beating $T_3(n)$ on all of $(2, 4)$ (which also attains nontrivial signed equality at $p = 4$ and refutes sufficiency of $|A| = A(T_3(n))$ for all $p > 4$, supplemented by a single-entry sign-flip sufficiency counterexample at $p = 4$ for all $n \ge 4$); for $r = 4$, both a real skew-symmetric transitive tournament family and a complex rank-two Pfaffian-zero cube-root-of-unity family (together with an exhaustive exact classification of all $2^{12} = 4096$ real zero-diagonal $4 \times 4$ matrices with off-diagonal entries in $\{\pm 1\}$); and for $r = 5$, an explicit 12th-root-of-unity skew-symmetric matrix with closed-form Pfaffians. Multiplying $S_3$ and $S_4$ by $i$ shows that even a Hermitian restriction would remain refuted for $r \in \{3, 4\}$.
 
 Fourth, for Conjecture~4.48, we prove $\|G\|_p < \|T_r(n)\|_p$ for $r = 2$ (all $p > 2$), for all $r \ge 2$ at every even integer $p = 2k$, and for complete tripartite graphs of order $n = 3k$ at all real $p \ge 4$. We also prove that under the Robin Hood transfer $K_{15,13,9} \to K_{14,13,10}$, the sum of the two largest squared singular values strictly decreases by more than $4.85$ even though $\|K_{14,13,10}\|_p > \|K_{15,13,9}\|_p$ for every real $p \ge 2$, ruling out singular-value majorization of Robin Hood transfers. All exact algebraic identities, rational-interval continuum certificates, 55-digit checks, and Lean~4.36.0 proofs are provided in an open MIT-licensed companion repository.
 \end{abstract}
@@ -89,10 +89,10 @@ Nikiforov prefaces Conjecture~4.42 with the remark that no results were known fo
 \end{quote}
 
 \begin{remark}[Scope of Nikiforov's hypotheses and elementary counterexamples]\label{rem:verbatim}
-No lower bound on $m$ is imposed in Conjecture~4.27, and Conjecture~4.42 explicitly permits arbitrary complex $r$-partite matrices with $\|A\|_{\max} \le 1$, without any symmetry, Hermitian, or nonnegativity restriction. It is striking that both conjectures admit remarkably small counterexamples: Conjecture~4.27 fails already for $P_3$ ($m = 2$, $p = 4$: $8 > 24 - 4\sqrt{17} \approx 7.508$) and $K_{1,3}$ ($m = 3$, $p \in (2, 4)$), while Conjecture~4.42 fails already for the $3 \times 3$ cyclic skew-symmetric matrix $S_3$ against $K_3$ ($n = r = 3$, $p \in (2, 4)$: $2 \cdot 3^{p/2} > 2^p + 2$). A plausible reason these escaped earlier notice is that Conjecture~4.42 holds at every even integer $p = 2k$ (Theorem~\ref{thm:442}(b)) and Conjecture~4.27 fails at $p = 4$ only at the single size $m = 2$ (tying at $m = 3$). Moreover, multiplying $S_3$ and $S_4$ by $i$ produces Hermitian unimodular matrices with identical singular values, so Conjecture~4.42 would remain false for $r \in \{3, 4\}$ even under a Hermitian hypothesis.
+No lower bound on $m$ is imposed in Conjecture~4.27, and Conjecture~4.42 explicitly permits arbitrary complex $r$-partite matrices with $\|A\|_{\max} \le 1$, without any symmetry, Hermitian, or nonnegativity restriction. It is striking that both conjectures admit remarkably small counterexamples: Conjecture~4.27 fails already for $P_3$ ($m = 2$, $p = 4$: $8 > 24 - 4\sqrt{17} \approx 7.508$) and $K_{1,3}$ ($m = 3$, $p \in (2, 4)$), while Conjecture~4.42 fails already for the $3 \times 3$ cyclic skew-symmetric matrix $S_3$ against $K_3$ ($n = r = 3$, $p \in (2, 4)$: $2 \cdot 3^{p/2} > 2^p + 2$). A plausible reason these escaped earlier notice is that inequality~\eqref{eq:conj442} holds at every even integer $p = 2k$ (Theorem~\ref{thm:442}(b)), and among bipartite graphs Conjecture~4.27 fails at $p = 4$ only at the single size $m = 2$ (tying at $m = 3$). Moreover, multiplying $S_3$ and $S_4$ by $i$ produces Hermitian unimodular matrices with identical singular values, so Conjecture~4.42 would remain false for $r \in \{3, 4\}$ even under a Hermitian hypothesis.
 \end{remark}
 
-In the literature following~\cite{Nikiforov2016}, Lazarevi\'c~\cite{Lazarevic2022}, in a paper studying extended Schatten norms of random graphs and Nikiforov's Conjecture~4.28, proved Conjecture~4.28 for even integers $p = 2k$ (which also follows directly from closed-walk monotonicity), trees, and strongly regular graphs, leaving arbitrary real $p > 2$ and general graphs open.
+In the literature following~\cite{Nikiforov2016}, Lazarevi\'c~\cite[Theorems~3.1 to~3.3]{Lazarevic2022}, in a paper studying extended Schatten norms of random graphs and Nikiforov's Conjecture~4.28, proved Conjecture~4.28 for even integers $p = 2k$ (which also follows directly from closed-walk monotonicity), trees, and strongly regular graphs, leaving arbitrary real $p > 2$ and general graphs open.
 
 \subsection{Summary of Main Results}
 
@@ -112,7 +112,7 @@ Let $L(m) := -\frac{1}{2} + \sqrt{2m + \frac{1}{4}}$.
 \[
 \|K_{a,b}\|_p^p = 2m^{p/2} > L(m)^p + L(m) \qquad \text{for all } p \in (2, p_*(m)),
 \]
-with equality at $p = p_*(m)$. In particular, Conjecture~4.27 fails at the even integer $p = 4$ and at $p = 5$ for $m = 2$ ($P_3$), fails on all of $(2, 4)$ and breaks its equality characterization at $p = 4$ for the triangular size $m = 3$ ($\|K_{1,3}\|_4^4 = 18 = \|K_3\|_4^4$), fails at $p = 3$ for $m = 4$ ($C_4$ and $K_{1,4}$), and fails at the triangular sizes $m \in \{3, 6, 10, 15\}$ as well as for the non-bipartite graph $K_{1,1,2} = K_4 - e$ at $m = 5$.
+with equality at $p = p_*(m)$ (breaking the equality characterization of Conjecture~4.27 at every $p = p_*(m)$ for $2 \le m \le 17$). In particular, Conjecture~4.27 fails at the even integer $p = 4$ and at $p = 5$ for $m = 2$ ($P_3$), fails on all of $(2, 4)$ and attains equality at $p = 4$ for the triangular size $m = 3$ ($\|K_{1,3}\|_4^4 = 18 = \|K_3\|_4^4$), fails at $p = 3$ for $m = 4$ ($C_4$ and $K_{1,4}$), and fails at the triangular sizes $m \in \{3, 6, 10, 15\}$ as well as for the non-bipartite graph $K_{1,1,2} = K_4 - e$ at $m = 5$ on $(2, p_*(K_{1,1,2}))$ ($p_*(K_{1,1,2}) \approx 2.01135$).
 \item[(b)] Conversely, for every integer $m \ge 18$, every real $p > 2$, and every bipartite graph $G$ of size $m$,
 \[
 \|G\|_p^p \le 2m^{p/2} < L(m)^p + L(m).
@@ -124,7 +124,7 @@ with equality at $p = p_*(m)$. In particular, Conjecture~4.27 fails at the even 
 Let $n \ge r \ge 2$ and $p > 2$, and let $A$ be an $n \times n$ complex $r$-partite matrix with $\|A\|_{\max} \le 1$.
 \begin{enumerate}
 \item[(a)] \emph{($r = 2$, all $p > 2$, corrected equality).} If $r = 2$, then $\|A\|_p \le \|T_2(n)\|_p$ for all $p > 2$, with equality if and only if $A = D_1 A(T_2(n)) D_2$ for diagonal unitary matrices $D_1, D_2$ (after vertex relabeling). In particular, Nikiforov's condition $|A| = A(T_2(n))$ is necessary but not sufficient for equality whenever $n \ge 4$.
-\item[(b)] \emph{(Even integers $p = 2k$, all $r \ge 2$).} For every integer $k \ge 1$, every $r \ge 2$, and every $n \ge r$, $\|A\|_{2k} \le \|T_r(n)\|_{2k}$.
+\item[(b)] \emph{(Even integers $p = 2k$, all $r \ge 2$).} For every integer $k \ge 2$, every $r \ge 2$, and every $n \ge r$, $\|A\|_{2k} \le \|T_r(n)\|_{2k}$ (the case $k = 1$ being Tur\'an's Frobenius-norm bound).
 \item[(c)] \emph{(Refutation for $r = 3$, every $n \ge 3$, every $p \in (2, 4)$).} Let $S_3(T_3(n))$ be the real skew-symmetric $\{0, \pm 1\}$ matrix obtained by orienting the three parts of $T_3(n)$ cyclically. Its nonzero singular values are $\sqrt{e(T_3(n))}$ with multiplicity~$2$, and for every $n \ge 3$:
 \begin{align*}
 \|S_3(T_3(n))\|_p &> \|T_3(n)\|_p \quad (2 < p < 4), \\
@@ -140,7 +140,7 @@ Thus $S_3(T_3(n))$ refutes~\eqref{eq:conj442} on $(2, 4)$, attains nontrivial si
 Let $n \ge r \ge 2$, $p > 2$, and let $G \ne T_r(n)$ be an $r$-partite graph of order $n$.
 \begin{enumerate}
 \item[(a)] $\|G\|_p < \|T_r(n)\|_p$ holds for $r = 2$ and all real $p > 2$.
-\item[(b)] $\|G\|_{2k} < \|T_r(n)\|_{2k}$ holds for all $r \ge 2$, all $n \ge r$, and every even integer $p = 2k$ ($k \ge 1$).
+\item[(b)] $\|G\|_{2k} < \|T_r(n)\|_{2k}$ holds for all $r \ge 2$, all $n \ge r$, and every even integer $p = 2k$ ($k \ge 2$; the case $k = 1$ is Tur\'an's theorem).
 \item[(c)] If $r = 3$, $n = 3k$, and $G = K_{a,b,c} \ne T_3(3k)$ is complete tripartite, then $\|G\|_p < \|T_3(3k)\|_p$ for all real $p \ge 4$.
 \item[(d)] Weak majorization of squared singular values fails under Robin Hood transfers of complete $r$-partite graphs: for $K_{15,13,9} \to K_{14,13,10}$, the sum of the two largest squared singular values strictly decreases by more than $4.85$, while $\|K_{14,13,10}\|_p > \|K_{15,13,9}\|_p$ holds for every real $p \ge 2$.
 \end{enumerate}
@@ -148,7 +148,7 @@ Let $n \ge r \ge 2$, $p > 2$, and let $G \ne T_r(n)$ be an $r$-partite graph of 
 
 \section{Self-Contained Spectral Preliminaries}\label{sec:prelim}
 
-To make our proofs completely self-contained, we record six short spectral lemmas with full proofs. Throughout, $G$ is a simple graph on $n$ vertices with $m = e(G)$ edges, adjacency matrix $A(G)$, degrees $d_1, \dots, d_n$, and eigenvalues $\lambda_1(G) \ge \lambda_2(G) \ge \dots \ge \lambda_n(G)$.
+To make our proofs completely self-contained, we record seven short spectral lemmas with full proofs. Throughout, $G$ is a simple graph on $n$ vertices with $m = e(G)$ edges, adjacency matrix $A(G)$, degrees $d_1, \dots, d_n$, and eigenvalues $\lambda_1(G) \ge \lambda_2(G) \ge \dots \ge \lambda_n(G)$.
 
 \begin{lemma}[Stanley's bound~\cite{Stanley1987} and spectral symmetry]\label{lem:stanley}
 For every simple graph $G$ of size $m$,
@@ -157,7 +157,7 @@ For every simple graph $G$ of size $m$,
 \]
 \end{lemma}
 \begin{proof}
-For any unit eigenvector $x$ of $A(G)$ with eigenvalue $\lambda_i$, the triangle inequality gives $|\lambda_i| = |x^T A(G) x| \le |x|^T A(G) |x| \le \lambda_1(G)$ since $A(G)$ is nonnegative and symmetric. By Perron-Frobenius (or taking $|x|$ for a maximizing unit vector), there exists a nonzero nonnegative eigenvector $x = (x_1, \dots, x_n)^T \ge 0$ with $A(G)x = \lambda_1 x$. Let $S := \sum_{v=1}^n x_v > 0$. For every vertex $u$,
+We include a short Perron-vector proof. For any unit eigenvector $x$ of $A(G)$ with eigenvalue $\lambda_i$, the triangle inequality gives $|\lambda_i| = |x^T A(G) x| \le |x|^T A(G) |x| \le \lambda_1(G)$ since $A(G)$ is nonnegative and symmetric. By Perron-Frobenius (or taking $|x|$ for a maximizing unit vector), there exists a nonzero nonnegative eigenvector $x = (x_1, \dots, x_n)^T \ge 0$ with $A(G)x = \lambda_1 x$. Let $S := \sum_{v=1}^n x_v > 0$. For every vertex $u$,
 \[
 \lambda_1 x_u = \sum_{v \sim u} x_v \le \sum_{v \ne u} x_v = S - x_u,
 \]
@@ -264,7 +264,18 @@ For~(a), Lemma~\ref{lem:blowup} applied to $M = J_r - I_r$ gives $D M D = s s^T 
 
 For~(b), scaling $Q$ by $1/q$ yields $\rho$ entries $a$ and $r - \rho$ entries $1$. By part~(a), $-a$ has multiplicity $\rho - 1$ and $-1$ has multiplicity $r - \rho - 1$. The remaining two eigenvalues satisfy $\frac{\rho a}{\lambda + a} + \frac{(r - \rho)}{\lambda + 1} = 1$, which clears to $\lambda^2 - [(\rho - 1)a + (r - 1 - \rho)]\lambda - (r - 1)a = 0$, giving~\eqref{eq:turan_2x2} and~\eqref{eq:dTr_formula} (since $1^2 \ln 1 = 0$).
 
-For~(c), every $K_{a,b} \cup \overline{K_s}$ has nonzero eigenvalues $\pm\sqrt{ab}$. Conversely, if a bipartite graph $G$ has a single positive eigenvalue, it can have only one nontrivial connected component $H$ (since each nontrivial component has a positive eigenvalue). If $H$ were not complete bipartite, some nonadjacent vertices $u, v$ in opposite color classes would lie at distance~$3$, yielding an induced $P_4$; but $P_4$ has two positive eigenvalues $(\sqrt{5} \pm 1)/2 > 0$, contradicting Cauchy interlacing.
+For~(c), every $K_{a,b} \cup \overline{K_s}$ has nonzero eigenvalues $\pm\sqrt{ab}$. Conversely, if a bipartite graph $G$ has a single positive eigenvalue, it can have only one nontrivial connected component $H$ (since each nontrivial component has a positive eigenvalue). If $H$ were not complete bipartite, take a shortest path $x_0 x_1 \dots x_{2k+1}$ ($k \ge 1$) between two nonadjacent vertices in opposite color classes; its first four vertices $x_0 x_1 x_2 x_3$ induce a $P_4$, whose two positive eigenvalues $(\sqrt{5} \pm 1)/2 > 0$ contradict Cauchy interlacing.
+\end{proof}
+
+\begin{lemma}[Singular-value pairing for complex skew-symmetric matrices~\cite{Youla1961}]\label{lem:skew_pair}
+For every complex skew-symmetric matrix $M \in \mathbb{C}^{r \times r}$ ($M^T = -M$), every nonzero singular value of $M$ has even multiplicity; in particular, $\rank(M)$ is even.
+\end{lemma}
+\begin{proof}
+Let $u > 0$ be any positive eigenvalue of $M^* M$, and define the anti-linear map $T(v) := M^* \overline{v}$ on $E_u := \ker(M^* M - u I_r)$. Because $M^T = -M$, we have $M^* = -\overline{M}$ and $M = -M^T$. For every $v \in E_u$, $T(v) = -\overline{M v}$ satisfies $\|T(v)\|_2^2 = \|M v\|_2^2 = u \|v\|_2^2$ and
+\[
+M^* M T(v) = M^* (-M^T)(-\overline{M}) \overline{v} = M^* \overline{M^* M v} = u M^* \overline{v} = u T(v),
+\]
+so $T$ maps $E_u$ bijectively onto itself. Moreover, $T(v)^* v = v^T M v = 0$ for every $v \in E_u$ (since $v^T M v = (v^T M v)^T = v^T M^T v = -v^T M v$). Selecting unit vectors inductively decomposes $E_u$ into orthogonal two-dimensional planes $\operatorname{span}\{v, u^{-1/2} T(v)\}$, proving that $\dim E_u$ is even (see also~\cite[Section~4.4]{HornJohnson}).
 \end{proof}
 
 \section{Complete Global Proof of Conjecture~4.28 (Theorem~\ref{thm:428})}\label{sec:conj428}
@@ -424,7 +435,11 @@ Finally, we verify the explicit integer-$p$ and non-bipartite witnesses in part~
 \item \emph{$m = 2$, $p = 4$ and $p = 5$ ($P_3 = K_{1,2}$):} $L(2) = (\sqrt{17} - 1)/2$ satisfies $L(2)^2 = 4 - L(2)$, whence $L(2)^4 + L(2) = 24 - 4\sqrt{17}$ and $L(2)^5 + L(2) = 30 L(2) - 36 = 15\sqrt{17} - 51 \approx 10.8466$. At $p = 4$, $\|P_3\|_4^4 = 8 > 24 - 4\sqrt{17} \iff 4\sqrt{17} > 16 \iff 272 > 256$. At $p = 5$, $\|P_3\|_5^5 = 8\sqrt{2} > 15\sqrt{17} - 51 \iff 51 + 8\sqrt{2} > 15\sqrt{17} \iff 816\sqrt{2} > 1096 \iff 102\sqrt{2} > 137 \iff 2 \cdot 102^2 = 20808 > 18769 = 137^2$.
 \item \emph{$m = 3$, $p \in (2, 4]$ ($K_{1,3}$ vs.\ $K_3$):} Here $L(3) = 2$, $\|K_3\|_p^p = 2^p + 2$, and $\|K_{1,3}\|_p^p = 2 \cdot 3^{p/2}$. At $p = 4$, $2 \cdot 3^2 = 18 = 2^4 + 2$, so $p_*(3) = 4$: Conjecture~4.27 fails strictly on $(2, 4)$ and its equality characterization fails at $p = 4$ because $K_{1,3}$ is not complete.
 \item \emph{$m = 4$, $p = 3$ ($C_4$ and $K_{1,4}$):} $L(4) = (\sqrt{33} - 1)/2$ satisfies $L(4)^2 = 8 - L(4)$, so $L(4)^3 + L(4) = 10 L(4) - 8 = 5\sqrt{33} - 13$. Thus $\|C_4\|_3^3 = \|K_{1,4}\|_3^3 = 16 > 5\sqrt{33} - 13 \iff 29 > 5\sqrt{33} \iff 841 > 825$.
-\item \emph{Non-bipartite witness at $m = 5$ ($K_{1,1,2} = K_4 - e$):} With $a = (\sqrt{17}+1)/2$ and $b = (\sqrt{17}-1)/2$, we have $\frac{d}{dp}\big|_{p=2}(\|K_{1,1,2}\|_p^p - L(5)^p - L(5)) = a^2\ln a + b^2\ln b - L(5)^2\ln L(5) \approx +0.005247 > 0$, certified in rational interval arithmetic. \qedhere
+\item \emph{Non-bipartite witness at $m = 5$ ($K_{1,1,2} = K_4 - e$):} With $a = (\sqrt{17}+1)/2$ and $b = (\sqrt{17}-1)/2$, certified rational-interval evaluation gives
+\[
+\left.\frac{d}{dp}\right|_{p=2}\!\left(\|K_{1,1,2}\|_p^p - L(5)^p - L(5)\right) = a^2\ln a + b^2\ln b - L(5)^2\ln L(5) \approx +0.005247 > 0,
+\]
+yielding strict violation on $(2, p_*(K_{1,1,2}))$ with $p_*(K_{1,1,2}) \approx 2.01135$. \qedhere
 \end{itemize}
 \end{proof}
 
@@ -492,25 +507,25 @@ Define the $3 \times 3$ real skew-symmetric matrix
 \[
 S_3 := \begin{pmatrix} 0 & 1 & -1 \\ -1 & 0 & 1 \\ 1 & -1 & 0 \end{pmatrix}.
 \]
-Let $T_3(n) = K_{n_1, n_2, n_3}$ have part sizes $n_1, n_2, n_3 \ge 1$ and $e := e(T_3(n)) = n_1 n_2 + n_2 n_3 + n_3 n_1$. By Lemma~\ref{lem:blowup}, the nonzero singular values of $S_3(T_3(n))$ coincide with those of the $3 \times 3$ real skew-symmetric matrix $M := D S_3 D$. Since $M$ is real skew-symmetric and nonzero, its real canonical form~\cite[Corollary~2.5.14]{HornJohnson} yields singular values $(\sigma, \sigma, 0)$ with $2\sigma^2 = \|M\|_F^2 = 2e$, so $\sigma = \sqrt{e}$ and $\|S_3(T_3(n))\|_p^p = 2 e^{p/2}$.
+Let $T_3(n) = K_{n_1, n_2, n_3}$ have part sizes $n_1, n_2, n_3 \ge 1$ and $e := e(T_3(n)) = n_1 n_2 + n_2 n_3 + n_3 n_1$. By Lemma~\ref{lem:blowup}, the nonzero singular values of $S_3(T_3(n))$ coincide with those of the $3 \times 3$ real skew-symmetric matrix $M := D S_3 D$. Since $M$ is $3 \times 3$ skew-symmetric and nonzero, Lemma~\ref{lem:skew_pair} yields singular values $(\sigma, \sigma, 0)$ with $2\sigma^2 = \|M\|_F^2 = 2e$, so $\sigma = \sqrt{e}$ and $\|S_3(T_3(n))\|_p^p = 2 e^{p/2}$.
 
-On the other hand, by Lemma~\ref{lem:multipartite_spec}(a), $T_3(n) = K_{n_1, n_2, n_3}$ has exactly three nonzero eigenvalues $\lambda_1 > 0 > \lambda_2 \ge \lambda_3$ with $\lambda_1 + \lambda_2 + \lambda_3 = 0$ and $\lambda_1^2 + \lambda_2^2 + \lambda_3^2 = 2e$. Setting $x := -\lambda_2 > 0$ and $y := -\lambda_3 > 0$, we have $\lambda_1 = x + y$ and $x^2 + xy + y^2 = e$. Consider the exact identity
+On the other hand, by Lemma~\ref{lem:multipartite_spec}(a), $T_3(n) = K_{n_1, n_2, n_3}$ has exactly three nonzero eigenvalues $\lambda_1 > 0 > \lambda_2 \ge \lambda_3$ with $\lambda_1 + \lambda_2 + \lambda_3 = 0$ and $\lambda_1^2 + \lambda_2^2 + \lambda_3^2 = 2e$. Setting $x := -\lambda_2$ and $y := -\lambda_3$, we have $0 < x \le y$, $\lambda_1 = x + y$, and $x^2 + xy + y^2 = e$. Consider the exact identity
 \begin{equation}\label{eq:tri_p4}
 (x + y)^4 + x^4 + y^4 = 2(x^2 + xy + y^2)^2 = 2e^2.
 \end{equation}
 Define $u_1 := (x+y)^2/e$, $u_2 := x^2/e$, $u_3 := y^2/e$, and $\psi(t) := u_1^t + u_2^t + u_3^t$. Note that $u_1 > 1 > u_2, u_3 > 0$, so $\psi''(t) = \sum_{j=1}^3 u_j^t (\ln u_j)^2 > 0$ and $\psi$ is strictly convex on $\mathbb{R}$. Since $\psi(1) = ((x+y)^2 + x^2 + y^2)/e = 2$ and $\psi(2) = 2$ by~\eqref{eq:tri_p4}, strict convexity implies:
 \begin{itemize}
 \item For all $p \in (2, 4)$ ($t = p/2 \in (1, 2)$): $\|T_3(n)\|_p^p = e^{p/2} \psi(p/2) < 2 e^{p/2} = \|S_3(T_3(n))\|_p^p$.
-\item At $p = 4$ ($t = 2$): $\|T_3(n)\|_4^4 = 2e^2 = \|S_3(T_3(n))\|_4^4$, showing that equality at $p = 4$ is attained outside the diagonal-unitary orbit of $A(T_3(n))$ (in sharp contrast with $r = 2$).
+\item At $p = 4$ ($t = 2$): $\|T_3(n)\|_4^4 = 2e^2 = \|S_3(T_3(n))\|_4^4$, showing that equality at $p = 4$ is attained outside the diagonal-unitary orbit of $A(T_3(n))$ (since $\rank(S_3(T_3(n))) = 2 \ne 3 = \rank(A(T_3(n)))$ and diagonal-unitary multiplication preserves rank).
 \item For all $p > 4$ ($t = p/2 > 2$): $\|T_3(n)\|_p^p = e^{p/2} \psi(p/2) > 2 e^{p/2} = \|S_3(T_3(n))\|_p^p$, even though $|S_3(T_3(n))| = A(T_3(n))$, refuting the sufficiency of $|A| = A(T_3(n))$ for every $n \ge 3$ and every $p > 4$ (including every even $p = 2k \ge 6$).
 \end{itemize}
 Finally, for $p = 4$ and any $n \ge 4$, let $A$ be obtained from $A(T_3(n))$ by flipping a single off-diagonal entry $a_{v,w}$ whose row or column lies in a part of size at least~$2$. Since $\|A^T\|_4 = \|A\|_4$, transposing if necessary we may assume $v \in V_1$ with $n_1 = |V_1| \ge 2$ and $w \in V_2$; choosing any $w' \in V_3$, we have $|A| = A(T_3(n))$ while $|(A^T A)_{w, w'}|$ drops from $n_1$ to $n_1 - 2$ (and every other entry satisfies $|(A^T A)_{ij}| \le (A(T_3(n))^2)_{ij}$). Hence $\|A\|_4^4 = \Tr((A^T A)^2) < \Tr(A(T_3(n))^4) = \|T_3(n)\|_4^4$ (for $n = 4$, explicitly $42 < 50$).
 
 \medskip
 \noindent\textbf{Part (d) (Refutation for $r = 4$, every $n \ge 4$, over $\mathbb{C}$ and $\mathbb{R}$).}
-First note a general criterion: if $A$ and $B$ satisfy $\|A\|_2 = \|B\|_2$, then
+First note a general criterion: with $d(M)$ as defined in Lemma~\ref{lem:multipartite_spec}(b), if $A$ and $B$ satisfy $\|A\|_2 = \|B\|_2$, then
 \begin{equation}\label{eq:deriv_crit}
-\left.\frac{d}{dp}\right|_{p=2}\left(\|A\|_p^p - \|B\|_p^p\right) = d(A) - d(B), \qquad d(M) := \sum_{\sigma_i(M) > 0} \sigma_i(M)^2 \ln \sigma_i(M),
+\left.\frac{d}{dp}\right|_{p=2}\left(\|A\|_p^p - \|B\|_p^p\right) = d(A) - d(B),
 \end{equation}
 so $d(A) > d(B)$ implies $\|A\|_p > \|B\|_p$ on a nonempty interval $(2, p_*)$. Moreover, if $n = rq + \rho$ ($q \ge 1$) and $\|A\|_2 = \|T_r(n)\|_2$, then scaling both matrices by $1/q$ cancels the $\ln q$ shift in $d(\cdot)$, so $q^{-2}(d(A) - d(T_r(n))) = d(q^{-1} A) - d_{T_r, \rho}(\varepsilon)$ where $\varepsilon := 1/q \in (0, 1]$ and $d_{T_r, \rho}(\varepsilon)$ is given explicitly by~\eqref{eq:dTr_formula}.
 
@@ -527,7 +542,7 @@ Then $B_4$ is skew-symmetric with zero diagonal and unimodular off-diagonal entr
 \[
 \Pf(B_4) = b_{12} b_{34} - b_{13} b_{24} + b_{14} b_{23} = 1 \cdot 1 - 1 \cdot (-\omega) + 1 \cdot \omega^2 = 1 + \omega + \omega^2 = 0.
 \]
-For any $n \ge 4$, let $T_4(n)$ have part sizes $n_1, n_2, n_3, n_4$ with $e := e(T_4(n))$. By Lemma~\ref{lem:blowup}, $B_4(T_4(n))$ has the same nonzero singular values as the $4 \times 4$ complex skew-symmetric matrix $M = D B_4 D$, whose Pfaffian is $\Pf(M) = \sqrt{n_1 n_2 n_3 n_4}\, \Pf(B_4) = 0$. Since $\det(M) = \Pf(M)^2 = 0$ and skew-symmetric matrices have even rank, $\rank(M) = 2$. By Youla's normal form for complex skew-symmetric matrices~\cite[Corollary~4.4.4(c)]{HornJohnson} (see also~\cite{Youla1961}), $B_4(T_4(n))$ has exact nonzero singular values $(\sqrt{e}, \sqrt{e})$ (verified directly for $B_4$ via $(B_4^* B_4)^2 = 6 B_4^* B_4$), so $\|B_4(T_4(n))\|_2 = \|T_4(n)\|_2$ and $d(B_4(T_4(n))) = e \ln e$.
+For any $n \ge 4$, let $T_4(n)$ have part sizes $n_1, n_2, n_3, n_4$ with $e := e(T_4(n))$. By Lemma~\ref{lem:blowup}, $B_4(T_4(n))$ has the same nonzero singular values as the $4 \times 4$ complex skew-symmetric matrix $M = D B_4 D$, whose Pfaffian is $\Pf(M) = \sqrt{n_1 n_2 n_3 n_4}\, \Pf(B_4) = 0$. Since $\det(M) = \Pf(M)^2 = 0$, Lemma~\ref{lem:skew_pair} implies $\rank(M) = 2$ and that $B_4(T_4(n))$ has exact nonzero singular values $(\sqrt{e}, \sqrt{e})$ (verified directly for $B_4$ via $(B_4^* B_4)^2 = 6 B_4^* B_4$), so $\|B_4(T_4(n))\|_2 = \|T_4(n)\|_2$ and $d(B_4(T_4(n))) = e \ln e$.
 
 Writing $n = 4q + \rho$ ($q \ge 1$, $\rho \in \{0, 1, 2, 3\}$), $\varepsilon = 1/q \in (0, 1]$, and $a = 1 + \varepsilon$, the scaled edge count is
 \[
@@ -548,7 +563,7 @@ S_4 := \begin{pmatrix}
 -1 & -1 & -1 & 0
 \end{pmatrix}.
 \]
-Direct multiplication yields $(S_4^T S_4)^2 - 6 S_4^T S_4 + I_4 = 0$ and $\Pf(S_4) = 1$. For any part sizes $n_1, n_2, n_3, n_4$, by Lemma~\ref{lem:blowup} and~\cite[Corollary~2.5.14]{HornJohnson}, $M = D S_4 D$ has squared singular values $(u_1, u_1, u_2, u_2)$ given by the roots of $u^2 - T_1 u + T_2 = 0$, where $T_1 = e(T_4(n))$ and $T_2 = \Pf(M)^2 = n_1 n_2 n_3 n_4$. Scaling by $1/q$ for $n = 4q + \rho$ yields $T_{1, \rho}(\varepsilon) = e_{4, \rho}(\varepsilon)$, $T_{2, \rho}(\varepsilon) = a^\rho$, $u_{1,2}(\varepsilon) = \frac{1}{2}(T_{1,\rho}(\varepsilon) \pm \sqrt{T_{1,\rho}(\varepsilon)^2 - 4 T_{2,\rho}(\varepsilon)})$, and the explicit closed-form derivative difference
+Direct multiplication yields $(S_4^T S_4)^2 - 6 S_4^T S_4 + I_4 = 0$ and $\Pf(S_4) = 1$. For any part sizes $n_1, n_2, n_3, n_4$, by Lemmas~\ref{lem:blowup} and~\ref{lem:skew_pair}, $M = D S_4 D$ has squared singular values $(u_1, u_1, u_2, u_2)$ given by the roots of $u^2 - T_1 u + T_2 = 0$, where $T_1 = e(T_4(n))$ and $T_2 = \Pf(M)^2 = n_1 n_2 n_3 n_4$. Scaling by $1/q$ for $n = 4q + \rho$ yields $T_{1, \rho}(\varepsilon) = e_{4, \rho}(\varepsilon)$, $T_{2, \rho}(\varepsilon) = a^\rho$, $u_{1,2}(\varepsilon) = \frac{1}{2}(T_{1,\rho}(\varepsilon) \pm \sqrt{T_{1,\rho}(\varepsilon)^2 - 4 T_{2,\rho}(\varepsilon)})$, and the explicit closed-form derivative difference
 \begin{equation}\label{eq:DS4_def}
 D_{S_4, \rho}(\varepsilon) := u_1(\varepsilon)\ln u_1(\varepsilon) + u_2(\varepsilon)\ln u_2(\varepsilon) - d_{T_4, \rho}(\varepsilon).
 \end{equation}
@@ -591,7 +606,7 @@ Since $P_{ij} - P_{ji} \equiv 6 \pmod{12}$ for all $i \ne j$, $A_5$ is strictly 
 \begin{equation}\label{eq:A5_pfaff}
 |\Pf_0(A_5)|^2 = |\Pf_1(A_5)|^2 = |\Pf_4(A_5)|^2 = 4 - 2\sqrt{3} = (\sqrt{3} - 1)^2, \qquad \Pf_2(A_5) = \Pf_3(A_5) = 0.
 \end{equation}
-For any $5 \times 5$ complex skew-symmetric matrix $M$, Youla's normal form~\cite[Corollary~4.4.4(c)]{HornJohnson} implies that $M^* M$ has eigenvalues $(u_1, u_1, u_2, u_2, 0)$ where $u_1, u_2$ are the roots of $u^2 - T_1 u + T_2 = 0$, with $T_1 = \frac{1}{2}\Tr(M^* M)$. To identify $T_2 = u_1 u_2$, note that the coefficient of $t$ in $\det(t I_5 - M^* M) = t(t - u_1)^2(t - u_2)^2$ equals $u_1^2 u_2^2$ and, by the Cauchy-Binet formula, also equals the sum of all squared $4 \times 4$ minors $\sum_{k,\ell=0}^4 |\det(M_{\hat{\ell},\hat{k}})|^2$. For any odd-order skew-symmetric matrix, the $4 \times 4$ minors factor via Pfaffians as $|\det(M_{\hat{\ell},\hat{k}})| = |\Pf_\ell(M)|\,|\Pf_k(M)|$ (since the adjugate of a skew-symmetric matrix of odd order equals $v v^T$ where $v_k = (-1)^k \Pf_k(M)$). Consequently,
+For any $5 \times 5$ complex skew-symmetric matrix $M$, Lemma~\ref{lem:skew_pair} implies that $M^* M$ has eigenvalues $(u_1, u_1, u_2, u_2, 0)$ where $u_1, u_2$ are the roots of $u^2 - T_1 u + T_2 = 0$, with $T_1 = \frac{1}{2}\Tr(M^* M)$. To identify $T_2 = u_1 u_2$, note that the coefficient of $t$ in $\det(t I_5 - M^* M) = t(t - u_1)^2(t - u_2)^2$ equals $u_1^2 u_2^2$ and, by the Cauchy-Binet formula, also equals the sum of all squared $4 \times 4$ minors $\sum_{k,\ell=0}^4 |\det(M_{\hat{\ell},\hat{k}})|^2$. For any odd-order skew-symmetric matrix, the $4 \times 4$ minors factor via Pfaffians as $|\det(M_{\hat{\ell},\hat{k}})| = |\Pf_\ell(M)|\,|\Pf_k(M)|$ (since the adjugate of a skew-symmetric matrix of odd order equals $v v^T$ where $v_k = (-1)^k \Pf_k(M)$). Consequently,
 \[
 u_1^2 u_2^2 = \sum_{k,\ell=0}^4 |\Pf_\ell(M)|^2 |\Pf_k(M)|^2 = \left(\sum_{k=0}^4 |\Pf_k(M)|^2\right)^2 \implies T_2 = u_1 u_2 = \sum_{k=0}^4 |\Pf_k(M)|^2.
 \]
@@ -633,7 +648,7 @@ Let $G \ne T_r(n)$ be an $r$-partite graph on (possibly empty) parts of sizes $n
 
 \medskip
 \noindent\textbf{Part (c) (Complete tripartite graphs, $n = 3k$, all real $p \ge 4$).}
-Let $G = K_{a,b,c} \ne T_3(3k)$ with $a + b + c = 3k$ and $e := ab + bc + ca$. By Lemma~\ref{lem:multipartite_spec}(a), its nonzero eigenvalues are $\lambda_1 = x + y > 0$, $\lambda_2 = -x < 0$, and $\lambda_3 = -y < 0$ ($x \ge y > 0$) with $e = x^2 + xy + y^2$ and $2abc = xy(x+y)$. Setting $\theta := xy/e$, we have $\theta \le 1/3$ directly because $x^2 + y^2 \ge 2xy$ implies $e = x^2 + xy + y^2 \ge 3xy$, with equality $\theta = 1/3$ if and only if $x = y$, i.e., $a = b = c = k$. Writing $\|G\|_p^p = e^{p/2} g_p(\theta)$, where for $X^2 + XY + Y^2 = 1$ and $XY = \theta$ ($X \ge Y > 0$, $S := X + Y = \sqrt{1 + \theta}$),
+Let $G = K_{a,b,c} \ne T_3(3k)$ with $a \ge b \ge c \ge 0$, $a + b + c = 3k$, and $e := ab + bc + ca$. If $c = 0$ (bipartite), then $e = ab \le 9k^2/4 < 3k^2$ and $\|G\|_p^p = 2e^{p/2} < (3k^2)^{p/2} g_p(1/3) = \|T_3(3k)\|_p^p$ since $g_p(1/3) = (2^p + 2)/3^{p/2} \ge g_4(1/3) = 2$ for $p \ge 4$. Assume now $a \ge b \ge c \ge 1$. By Lemma~\ref{lem:multipartite_spec}(a), its nonzero eigenvalues are $\lambda_1 = x + y > 0$, $\lambda_2 = -y < 0$, and $\lambda_3 = -x < 0$ ($x \ge y > 0$) with $e = x^2 + xy + y^2$ and $2abc = xy(x+y)$. Setting $\theta := xy/e$, we have $\theta \le 1/3$ directly because $x^2 + y^2 \ge 2xy$ implies $e = x^2 + xy + y^2 \ge 3xy$ (and $\theta(T_3(3k)) = 1/3$). Writing $\|G\|_p^p = e^{p/2} g_p(\theta)$, where for $X^2 + XY + Y^2 = 1$ and $XY = \theta$ ($X \ge Y > 0$, $S := X + Y = \sqrt{1 + \theta}$),
 \[
 g_p(\theta) := S^p + X^p + Y^p.
 \]
@@ -684,7 +699,7 @@ All algebraic certificates, continuum interval bounds, high-precision cross-chec
 \url{https://github.com/lluiseriksson/nikiforov-schatten-norm-conjectures}
 \end{center}
 
-The verification suite enforces five independent layers:
+The verification suite consists of four independent verification layers executed automatically by continuous integration (Layer~5):
 \begin{enumerate}
 \item \textbf{Layer 1: Zero-float exact $\mathbb{Q}$, $\mathbb{Q}(\sqrt{3}, i)$, and interval verifier} (\path{verify/verify_zero_float.py}).
 An integrated AST self-audit confirms $(0, 0, 0)$ (zero floating-point literals, zero calls to \texttt{float}, \texttt{sqrt}, \texttt{log}, \texttt{exp}, \texttt{pow}, or \texttt{Decimal}, and zero float-bearing imports; only \texttt{fractions.Fraction} and \texttt{math.isqrt} are used). Square roots of rationals $q \ge 0$ are enclosed via integer \texttt{isqrt} at $64$-bit outward dyadic resolution with explicit assertion $\mathrm{lo}^2 \le q \le \mathrm{hi}^2$. Natural logarithms of rationals $q > 0$ use exact dyadic range reduction $q = 2^k r$ with $r \in [2/3, 4/3]$ so that $y = (r-1)/(r+1)$ satisfies the asserted contract $|y| \le 1/5 < 1$, followed by the $K = 16$-term expansion
@@ -693,21 +708,21 @@ An integrated AST self-audit confirms $(0, 0, 0)$ (zero floating-point literals,
 \]
 The primitive \texttt{x2\_ln\_x\_iv} uses endpoint evaluation on $[2/3, \infty)$ (guarded by the certified check $2\ln(2/3)+1 > 0$) and natural interval multiplication $x^2 \cdot \ln(x)$ otherwise. The primitive \texttt{u\_ln\_u\_iv} uses endpoint evaluation on $(0, 36/100]$ (strictly decreasing, guarded by $\ln(36/100)+1 < 0$) and on $[37/100, \infty)$ (strictly increasing, guarded by $\ln(37/100)+1 > 0$), and falls back to direct natural interval multiplication $u \cdot \ln(u)$ on any subinterval intersecting $(36/100, 37/100)$.
 
-For Theorem~\ref{thm:442}(d) and~(e), each explicit residue-class difference function $D_{B_4, \rho}(\varepsilon)$ in~\eqref{eq:DB4_def}, $D_{S_4, \rho}(\varepsilon)$ in~\eqref{eq:DS4_def}, and $D_{A_5, \rho}(\varepsilon)$ in~\eqref{eq:DA5_def} on $[0, 1]$ is evaluated via natural interval extension (using exact $\mathbb{Q}(\sqrt{3})$ enclosures for $4 - 2\sqrt{3}$ in $A_5$). Adaptive branch-and-bound bisection starting from $N_0$ uniform subintervals subdivides any box whose lower endpoint does not strictly exceed the rational target margin $\tau$ until every covering box satisfies $\mathrm{lo} > \tau$. Table~\ref{tab:continuum} summarizes the certified box counts, rational targets, and exact six-decimal minimum lower endpoints across all $13$ residue classes.
+For Theorem~\ref{thm:442}(d) and~(e), each explicit residue-class difference function $D_{B_4, \rho}(\varepsilon)$ in~\eqref{eq:DB4_def}, $D_{S_4, \rho}(\varepsilon)$ in~\eqref{eq:DS4_def}, and $D_{A_5, \rho}(\varepsilon)$ in~\eqref{eq:DA5_def} on $[0, 1]$ is evaluated via natural interval extension (using exact $\mathbb{Q}(\sqrt{3})$ enclosures for $4 - 2\sqrt{3}$ in $A_5$). On every box, \texttt{sqrt\_iv} explicitly asserts $\mathrm{lo} \ge 0$, rigorously certifying $T_{1,\rho}(\varepsilon)^2 - 4 T_{2,\rho}(\varepsilon) \ge 0$ and $\tau^2 + 4(r-1)a > 0$ across $[0, 1]$. Adaptive branch-and-bound bisection starting from $N_0$ uniform subintervals subdivides any box whose lower endpoint does not strictly exceed the rational target margin $\tau$ until every covering box satisfies $\mathrm{lo} > \tau$. Because every positive residue class satisfies $\partial_\varepsilon D(0) > 0$ (explicitly $\partial_\varepsilon D_{B_4, \rho}(0) \in \{0.4315, 0.8630, 1.2946\}$, $\partial_\varepsilon D_{S_4, \rho}(0) \in \{0.0420, 0.0841, 0.1261\}$, and $\partial_\varepsilon D_{A_5, \rho}(0) \in \{0.0951, 0.1901, 0.2852, 0.1533\}$), the true minimum on $[0, 1]$ is attained at $\varepsilon = 0$ (equal to $D_{B_4, 0} \approx 0.863046$, $D_{S_4, 0} \approx 0.084093$, and $D_{A_5, 0} \approx 0.010666$), and fine bisection concentrates near $\varepsilon = 0$. Table~\ref{tab:continuum} reports $N_0$, the box width ranges, total certified boxes, rational targets $\tau$, and true numerical minima across all $13$ residue classes.
 
 \begin{table}[ht]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\caption{Rigorous rational-interval branch-and-bound certificates over $\varepsilon \in [0, 1]$ for~\eqref{eq:DB4_def}, \eqref{eq:DS4_def}, and~\eqref{eq:DA5_def} in \texttt{verify/verify\_zero\_float.py}. Every covering box satisfies $\mathrm{lo} > \tau$.}
+\setlength{\tabcolsep}{3.5pt}
+\caption{Rigorous rational-interval branch-and-bound certificates over $\varepsilon \in [0, 1]$ for~\eqref{eq:DB4_def}, \eqref{eq:DS4_def}, and~\eqref{eq:DA5_def} in \texttt{verify/verify\_zero\_float.py}. Every covering box satisfies $\mathrm{lo} > \tau$ and $\mathrm{lo}(T_1^2 - 4T_2) \ge 0$.}
 \label{tab:continuum}
-\begin{tabular}{lcccc}
+\begin{tabular}{lccccc}
 \toprule
-Function & $\rho$ & Target $\tau$ & Boxes & Min certified $\mathrm{lo}$ across $\rho$ \\
+Function & $N_0$ & Box widths & Certified boxes ($\rho = 0, 1, \dots$) & Target $\tau$ & True $\min_{[0,1]}$ \\
 \midrule
-$D_{B_4, \rho}(\varepsilon)$ & $0, 1, 2, 3$ & $4/5$ & $16, 59, 91, 111$ & $0.863046, 0.800688, 0.800541, 0.802894$ \\
-$D_{S_4, \rho}(\varepsilon)$ & $0, 1, 2, 3$ & $2/25$ & $32, 642, 915, 1153$ & $0.084093, 0.080001, 0.080020, 0.080017$ \\
-$D_{A_5, \rho}(\varepsilon)$ & $0, 1, 2, 3, 4$ & $1/100$ & $64, 998, 1185, 1279, 2770$ & $0.010666, 0.010002, 0.010001, 0.010001, 0.010000$ \\
+$D_{B_4, \rho}(\varepsilon)$ & $16$ & $[2^{-9}, 2^{-4}]$ & $16, 59, 91, 111$ & $4/5$ & $0.863046$ \\
+$D_{S_4, \rho}(\varepsilon)$ & $32$ & $[2^{-13}, 2^{-5}]$ & $32, 642, 915, 1153$ & $2/25$ & $0.084093$ \\
+$D_{A_5, \rho}(\varepsilon)$ & $64$ & $[2^{-17}, 2^{-6}]$ & $64, 998, 1185, 1279, 2770$ & $1/100$ & $0.010666$ \\
 \bottomrule
 \end{tabular}
 \end{table}
