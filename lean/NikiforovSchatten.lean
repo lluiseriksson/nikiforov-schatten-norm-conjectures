@@ -271,6 +271,14 @@ theorem conj427_m2_p4_refutation :
     16 * 17 > 16 ^ 2 := by
   decide
 
+/-- m = 2, p = 5 refutation (P_3): in Z[sqrt(17)], with 2*L(2) = -1 + sqrt(17),
+    (2*L(2))^5 + 16*(2*L(2)) = 32*(15*sqrt(17) - 51), and 8*sqrt(2) > 15*sqrt(17) - 51
+    reduces to 2 * 102^2 = 20808 > 18769 = 137^2. -/
+theorem conj427_m2_p5_refutation :
+    ZSqrt.add (ZSqrt.pow (⟨-1, 1⟩ : ZSqrt 17) 5) ⟨-16, 16⟩ = ⟨-1632, 480⟩ ∧
+    2 * 102 ^ 2 > 137 ^ 2 := by
+  decide
+
 /-- m = 3, p = 4 equality counterexample (K_{1,3} vs K_3):
     ||K_{1,3}||_4^4 = 2 * 3^2 = 18 = 2^4 + 2 = ||K_3||_4^4. -/
 theorem conj427_m3_p4_equality : 2 * 3 ^ 2 = 2 ^ 4 + 2 := by
@@ -529,5 +537,11 @@ theorem conj448_robin_hood_product_increase (a b : Int) (h : a ≥ b + 2) :
       simp only [Int.sub_mul, Int.mul_add, Int.mul_one, Int.one_mul]
       omega
     omega
+
+/-- Exact integer certificate that theta(K_{14,13,10}) > theta(K_{15,13,9}):
+    (2*14*13*10)^2 * 447^3 > (2*15*13*9)^2 * 452^3. -/
+theorem conj448_K14_13_10_theta_gt :
+    3640 ^ 2 * 447 ^ 3 > 3510 ^ 2 * 452 ^ 3 := by
+  decide
 
 end NikiforovSchatten

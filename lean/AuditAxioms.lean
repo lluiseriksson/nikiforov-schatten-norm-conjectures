@@ -10,6 +10,7 @@ import NikiforovSchatten
 #print axioms NikiforovSchatten.conj428_small_N_mbar2_bound
 #print axioms NikiforovSchatten.conj428_K4_minus_e_sum_sq
 #print axioms NikiforovSchatten.conj427_m2_p4_refutation
+#print axioms NikiforovSchatten.conj427_m2_p5_refutation
 #print axioms NikiforovSchatten.conj427_m3_p4_equality
 #print axioms NikiforovSchatten.conj427_m4_p3_refutation
 #print axioms NikiforovSchatten.conj442_r3_tripartite_p4_identity
@@ -18,3 +19,4 @@ import NikiforovSchatten
 #print axioms NikiforovSchatten.conj442_B4_exact_rank2
 #print axioms NikiforovSchatten.conj442_A5_exact_pfaffians_and_minpoly
 #print axioms NikiforovSchatten.conj448_robin_hood_product_increase
+#print axioms NikiforovSchatten.conj448_K14_13_10_theta_gt

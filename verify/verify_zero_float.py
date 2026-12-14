@@ -385,7 +385,10 @@ def verify_conjecture_427() -> None:
     # m = 2, p = 4: 8 > 24 - 4*sqrt(17) <=> 4*sqrt(17) > 16 <=> 272 > 256
     assert 16 * 17 == 272 > 256 == 16 ** 2
 
-    # m = 2, p = 5: 8*sqrt(2) > L(2)^5 + L(2)
+    # m = 2, p = 5: ||P_3||_5^5 = 8*sqrt(2) vs L(2)^5 + L(2) = 15*sqrt(17) - 51
+    # Exact algebraic check: 51 + 8*sqrt(2) > 15*sqrt(17) <=> 2729 + 816*sqrt(2) > 3825
+    # <=> 816*sqrt(2) > 1096 <=> 102*sqrt(2) > 137 <=> 2 * 102^2 = 20808 > 18769 = 137^2
+    assert 2 * (102 ** 2) == 20808 > 18769 == 137 ** 2
     L2 = (sqrt_rat(Fraction(17)) - 1) / 2
     lhs_m2p5 = 8 * sqrt_rat(Fraction(2))
     rhs_m2p5 = L2 * L2 * L2 * L2 * L2 + L2
@@ -705,6 +708,18 @@ def verify_conjecture_442() -> None:
         margin = _certify_continuum_positive(diff_A5, f'A5_rem{rem}', n_sub=64, target=Fraction(1, 100))
         assert margin > Fraction(1, 100)
 
+    # Verify T_3(4) = K_{2,1,1} single-entry sign flip sufficiency counterexample at p = 4:
+    # |A| = A(T_3(4)), yet Tr((A^T A)^2) = 42 < 50 = 2 * 5^2 = ||T_3(4)||_4^4
+    A_t34 = [
+        [0, 0, -1, 1],
+        [0, 0,  1, 1],
+        [1, 1,  0, 1],
+        [1, 1,  1, 0],
+    ]
+    G_t34 = [[sum(A_t34[k][i] * A_t34[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+    tr4_t34 = sum(G_t34[i][j] * G_t34[j][i] for i in range(4) for j in range(4))
+    assert tr4_t34 == 42 < 50 == 2 * (5 ** 2)
+
     print('  PASS: Conjecture 4.42 exact algebraic & continuum certificates (r=3,4,5, all n>=r) verified.')
 
 
@@ -729,17 +744,45 @@ def verify_conjecture_448_support() -> None:
         assert ps_321[2 * k] < ps_222[2 * k]
 
     # Exact counterexample to weak majorization of sigma^2 under Robin Hood transfer:
-    # K_{15, 13, 9} -> K_{14, 13, 10}
+    # K_{15, 13, 9} -> K_{14, 13, 10}, plus exact proof that ||K_{14,13,10}||_p > ||K_{15,13,9}||_p
+    # for ALL real p >= 2!
     def f_tri(a, b, c, t):
         e = a * b + b * c + c * a
         return t ** 3 - e * t - 2 * a * b * c
 
-    # At the middle root lam2 of t^3 - e*t - 2abc = 0, f'(lam2) < 0 so f(-10.29) > 0 > f(-10.28)
-    assert f_tri(15, 13, 9, Fraction(-1029, 100)) > 0 > f_tri(15, 13, 9, Fraction(-1028, 100))
-    assert f_tri(14, 13, 10, Fraction(-1099, 100)) > 0 > f_tri(14, 13, 10, Fraction(-1098, 100))
-    top2_lo_1 = Fraction(2 * 447) - Fraction(1029, 100) ** 2
-    top2_hi_2 = Fraction(2 * 452) - Fraction(1098, 100) ** 2
-    assert top2_lo_1 > top2_hi_2 + Fraction(4)
+    # Exact root brackets for all three roots of each cubic (middle root has f' < 0):
+    assert f_tri(15, 13, 9, Fraction(24317, 1000)) < 0 < f_tri(15, 13, 9, Fraction(24318, 1000))
+    assert f_tri(15, 13, 9, Fraction(-14029, 1000)) < 0 < f_tri(15, 13, 9, Fraction(-14028, 1000))
+    assert f_tri(15, 13, 9, Fraction(-10290, 1000)) > 0 > f_tri(15, 13, 9, Fraction(-10289, 1000))
+
+    assert f_tri(14, 13, 10, Fraction(24505, 1000)) < 0 < f_tri(14, 13, 10, Fraction(24506, 1000))
+    assert f_tri(14, 13, 10, Fraction(-13518, 1000)) < 0 < f_tri(14, 13, 10, Fraction(-13517, 1000))
+    assert f_tri(14, 13, 10, Fraction(-10989, 1000)) > 0 > f_tri(14, 13, 10, Fraction(-10988, 1000))
+
+    u1_lo, u1_hi = Fraction(24317, 1000) ** 2, Fraction(24318, 1000) ** 2
+    v1_lo, v1_hi = Fraction(14028, 1000) ** 2, Fraction(14029, 1000) ** 2
+    w1_lo, w1_hi = Fraction(10289, 1000) ** 2, Fraction(10290, 1000) ** 2
+    u2_lo, u2_hi = Fraction(24505, 1000) ** 2, Fraction(24506, 1000) ** 2
+    v2_lo, v2_hi = Fraction(13517, 1000) ** 2, Fraction(13518, 1000) ** 2
+    w2_lo, w2_hi = Fraction(10988, 1000) ** 2, Fraction(10989, 1000) ** 2
+
+    # Weak majorization failure: sigma_1^2 + sigma_2^2 drops by > 4.6
+    top2_lo_1 = Fraction(2 * 447) - w1_hi
+    top2_hi_2 = Fraction(2 * 452) - w2_lo
+    assert top2_lo_1 > top2_hi_2 + Fraction(46, 10)
+
+    # MVT ingredients for all p in [2, 4] (t = p/2 in [1, 2]):
+    # 9 * 3^(t-1) + 14.8 * 2^(-(t-1)) - 14.2 >= 9 + 7.4 - 14.2 = 2.2 > 0
+    assert u2_lo - u1_hi > Fraction(9)
+    assert w2_lo - w1_hi > Fraction(148, 10)
+    assert v1_hi - v2_lo < Fraction(142, 10)
+    assert u1_lo > 3 * v1_hi
+    assert 2 * w1_lo > v1_hi
+    assert Fraction(9) + Fraction(148, 20) - Fraction(142, 10) == Fraction(22, 10) > 0
+
+    # Part (c) monotonicity for all p >= 4: e2 > e1 and theta2 > theta1
+    assert 452 > 447
+    assert (3640 ** 2) * (447 ** 3) > (3510 ** 2) * (452 ** 3)
 
     print('  PASS: Conjecture 4.48 traces & weak-majorization counterexample certified.')
 
